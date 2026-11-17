@@ -10,4 +10,8 @@
     <ProjectReference Include="..\HelpDesk.Domain\HelpDesk.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Validators\" />
+  </ItemGroup>
+
 </Project>
