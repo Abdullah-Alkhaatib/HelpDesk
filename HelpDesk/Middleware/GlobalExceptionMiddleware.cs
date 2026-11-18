@@ -27,6 +27,11 @@
                 context.Response.StatusCode = StatusCodes.Status409Conflict;
                 await WriteErrorResponse(context, ex.Message);
             }
+            catch (KeyNotFoundException ex)
+            {
+                context.Response.StatusCode = StatusCodes.Status404NotFound;
+                await WriteErrorResponse(context, ex.Message);
+            }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "An unexpected error occurred.");

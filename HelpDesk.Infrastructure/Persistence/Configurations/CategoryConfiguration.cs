@@ -14,6 +14,9 @@ namespace HelpDesk.Infrastructure.Persistence.Configurations
                 .IsRequired()
                 .HasMaxLength(100);
 
+            builder.HasIndex(c => c.Name)
+                .IsUnique();
+
             builder.Property(c => c.Description)
                 .HasMaxLength(500);
 

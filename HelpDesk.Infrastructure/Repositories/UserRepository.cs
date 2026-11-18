@@ -1,4 +1,4 @@
-﻿using HelpDesk.Application.Interfaces;
+﻿using HelpDesk.Application.Interfaces.Auth;
 using HelpDesk.Domain.Entities;
 using HelpDesk.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;

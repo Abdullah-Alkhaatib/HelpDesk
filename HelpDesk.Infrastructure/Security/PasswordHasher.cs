@@ -1,4 +1,4 @@
-﻿using HelpDesk.Application.Interfaces;
+﻿using HelpDesk.Application.Interfaces.Auth;
 
 namespace HelpDesk.Infrastructure.Security
 {

@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
-using HelpDesk.Application.DTOs;
+using HelpDesk.Application.DTOs.Auth;
 
-namespace HelpDesk.Application.Validators
+namespace HelpDesk.Application.Validators.Auth
 {
     public class LoginValidator : AbstractValidator<LoginDto>
     {

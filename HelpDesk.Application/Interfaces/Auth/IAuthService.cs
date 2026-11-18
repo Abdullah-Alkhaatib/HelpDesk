@@ -1,6 +1,6 @@
-﻿using HelpDesk.Application.DTOs;
+﻿using HelpDesk.Application.DTOs.Auth;
 
-namespace HelpDesk.Application.Interfaces
+namespace HelpDesk.Application.Interfaces.Auth
 {
     public interface IAuthService
     {

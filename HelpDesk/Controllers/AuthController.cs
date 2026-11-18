@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
-using HelpDesk.Application.DTOs;
-using HelpDesk.Application.Interfaces;
+using HelpDesk.Application.DTOs.Auth;
+using HelpDesk.Application.Interfaces.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;

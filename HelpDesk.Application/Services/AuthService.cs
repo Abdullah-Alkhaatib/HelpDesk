@@ -1,6 +1,5 @@
-﻿
-using HelpDesk.Application.DTOs;
-using HelpDesk.Application.Interfaces;
+﻿using HelpDesk.Application.DTOs.Auth;
+using HelpDesk.Application.Interfaces.Auth;
 using HelpDesk.Domain.Entities;
 
 namespace HelpDesk.Application.Services

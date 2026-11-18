@@ -1,9 +1,14 @@
 using FluentValidation;
 using HelpDesk.API.Middleware;
-using HelpDesk.Application.DTOs;
+using HelpDesk.Application.DTOs.Auth;
+using HelpDesk.Application.DTOs.Category;
 using HelpDesk.Application.Interfaces;
+using HelpDesk.Application.Interfaces.Auth;
+using HelpDesk.Application.Interfaces.Repositories;
 using HelpDesk.Application.Services;
 using HelpDesk.Application.Validators;
+using HelpDesk.Application.Validators.Auth;
+using HelpDesk.Application.Validators.Category;
 using HelpDesk.Infrastructure.Persistence;
 using HelpDesk.Infrastructure.Repositories;
 using HelpDesk.Infrastructure.Security;
@@ -30,10 +35,14 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IPasswordHasher, PasswordHasher>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
-
 // FluentValidation
 builder.Services.AddScoped<IValidator<RegisterDto>, RegisterValidator>();
 builder.Services.AddScoped<IValidator<LoginDto>, LoginValidator>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>(); // عشان السيرفس يقدر يتعامل مع قاعدة البيانات
+builder.Services.AddScoped<ICategoryService, CategoryService>(); // عشان الكنترولر يقدر يتعامل مع السيرفس عن طريق constructor injection
+// FluentValidation
+builder.Services.AddScoped<IValidator<CreateCategoryDto>, CreateCategoryValidator>();
+builder.Services.AddScoped<IValidator<UpdateCategoryDto>, UpdateCategoryValidator>();
 
 // JWT Authentication
 builder.Services.AddAuthentication(options =>

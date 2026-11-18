@@ -1,4 +1,4 @@
-﻿namespace HelpDesk.Application.Interfaces
+﻿namespace HelpDesk.Application.Interfaces.Auth
 {
     public interface ITokenService
     {

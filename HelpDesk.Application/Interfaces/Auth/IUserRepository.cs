@@ -1,7 +1,6 @@
-﻿
-using HelpDesk.Domain.Entities;
+﻿using HelpDesk.Domain.Entities;
 
-namespace HelpDesk.Application.Interfaces
+namespace HelpDesk.Application.Interfaces.Auth
 {
     public interface IUserRepository
     {
