@@ -4,8 +4,8 @@ namespace HelpDesk.Application.Interfaces
 {
     public interface IAuthService
     {
-        Task<AuthResponseDto> RegisterAsync(RegisterDto registerDto);
+        Task Register(RegisterDto registerDto);
 
-        Task<AuthResponseDto> LoginAsync(LoginDto loginDto);
+        Task<AuthResponseDto> Login(LoginDto loginDto);
     }
 }
