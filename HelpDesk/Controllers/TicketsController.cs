@@ -159,4 +159,4 @@ namespace HelpDesk.API.Controllers
             return Ok("Ticket priority updated successfully.");
         }
     }
-}
+} 
