@@ -1,0 +1,71 @@
+﻿using HelpDesk.Application.Interfaces.Tickets;
+using HelpDesk.Domain.Entities;
+using HelpDesk.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace HelpDesk.Infrastructure.Repositories
+{
+    public class TicketRepository : ITicketRepository
+    {
+        private readonly HelpDeskDbContext _context;
+
+        public TicketRepository(HelpDeskDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<List<Ticket>> GetAllTickets()
+        {
+            return await _context.Tickets
+                .Include(t => t.Customer)
+                .Include(t => t.AssignedAgent)
+                .Include(t => t.Category)
+                .ToListAsync();
+        }
+
+        public async Task<Ticket?> GetTicketById(int id)
+        {
+            return await _context.Tickets
+                .Include(t => t.Customer)
+                .Include(t => t.AssignedAgent)
+                .Include(t => t.Category)
+                .FirstOrDefaultAsync(t => t.Id == id);
+        }
+
+        public async Task<List<Ticket>> GetTicketsByCustomerId(int customerId)
+        {
+            return await _context.Tickets
+                .Include(t => t.Customer)
+                .Include(t => t.AssignedAgent)
+                .Include(t => t.Category)
+                .Where(t => t.CustomerId == customerId)
+                .ToListAsync();
+        }
+
+        public async Task<List<Ticket>> GetTicketsByAgentId(int agentId)
+        {
+            return await _context.Tickets
+                .Include(t => t.Customer)
+                .Include(t => t.AssignedAgent)
+                .Include(t => t.Category)
+                .Where(t => t.AssignedAgentId == agentId)
+                .ToListAsync();
+        }
+
+        public async Task AddTicket(Ticket ticket)
+        {
+            await _context.Tickets.AddAsync(ticket);
+        }
+
+        public Task UpdateTicket(Ticket ticket)
+        {
+            _context.Tickets.Update(ticket);
+            return Task.CompletedTask;
+        }
+
+        public async Task SaveChanges()
+        {
+            await _context.SaveChangesAsync();
+        }
+    }
+}

@@ -2,13 +2,16 @@ using FluentValidation;
 using HelpDesk.API.Middleware;
 using HelpDesk.Application.DTOs.Auth;
 using HelpDesk.Application.DTOs.Category;
+using HelpDesk.Application.DTOs.Ticket;
 using HelpDesk.Application.Interfaces;
 using HelpDesk.Application.Interfaces.Auth;
 using HelpDesk.Application.Interfaces.Repositories;
+using HelpDesk.Application.Interfaces.Tickets;
 using HelpDesk.Application.Services;
 using HelpDesk.Application.Validators;
 using HelpDesk.Application.Validators.Auth;
 using HelpDesk.Application.Validators.Category;
+using HelpDesk.Application.Validators.Ticket;
 using HelpDesk.Infrastructure.Persistence;
 using HelpDesk.Infrastructure.Repositories;
 using HelpDesk.Infrastructure.Security;
@@ -43,6 +46,13 @@ builder.Services.AddScoped<ICategoryService, CategoryService>(); // عشان ا�
 // FluentValidation
 builder.Services.AddScoped<IValidator<CreateCategoryDto>, CreateCategoryValidator>();
 builder.Services.AddScoped<IValidator<UpdateCategoryDto>, UpdateCategoryValidator>();
+builder.Services.AddScoped<ITicketRepository, TicketRepository>();
+builder.Services.AddScoped<ITicketService, TicketService>();
+// Ticket Validators
+builder.Services.AddScoped<IValidator<CreateTicketDto>, CreateTicketValidator>();
+builder.Services.AddScoped<IValidator<UpdateTicketStatusDto>, UpdateTicketStatusValidator>();
+builder.Services.AddScoped<IValidator<AssignTicketAgentDto>, AssignTicketAgentValidator>();
+builder.Services.AddScoped<IValidator<UpdateTicketPriorityDto>, UpdateTicketPriorityValidator>();
 
 // JWT Authentication
 builder.Services.AddAuthentication(options =>
