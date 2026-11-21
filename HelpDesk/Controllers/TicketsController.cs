@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using HelpDesk.Application.DTOs.Ticket;
+using HelpDesk.Application.Validators.Ticket;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -16,45 +17,52 @@ namespace HelpDesk.API.Controllers
         private readonly IValidator<AssignTicketAgentDto> _assignTicketAgentValidator;
         private readonly IValidator<UpdateTicketStatusDto> _updateTicketStatusValidator;
         private readonly IValidator<UpdateTicketPriorityDto> _updateTicketPriorityValidator;
+        private readonly IValidator<TicketFilterRequestDto> _ticketFilterRequestValidator;
 
         public TicketsController(
             ITicketService ticketService,
             IValidator<CreateTicketDto> createTicketValidator,
             IValidator<AssignTicketAgentDto> assignTicketAgentValidator,
             IValidator<UpdateTicketStatusDto> updateTicketStatusValidator,
-            IValidator<UpdateTicketPriorityDto> updateTicketPriorityValidator)
+            IValidator<UpdateTicketPriorityDto> updateTicketPriorityValidator,
+            IValidator<TicketFilterRequestDto> ticketFilterRequestValidator)
         {
             _ticketService = ticketService;
             _createTicketValidator = createTicketValidator;
             _assignTicketAgentValidator = assignTicketAgentValidator;
             _updateTicketStatusValidator = updateTicketStatusValidator;
             _updateTicketPriorityValidator = updateTicketPriorityValidator;
+            _ticketFilterRequestValidator = ticketFilterRequestValidator;
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllTickets()
+        public async Task<IActionResult> GetAllTickets([FromQuery] TicketFilterRequestDto filter)
         {
-            if (User.IsInRole("Admin"))
+            var validationResult = await _ticketFilterRequestValidator.ValidateAsync(filter);
+            if (!validationResult.IsValid)
             {
-                var tickets = await _ticketService.GetAllTickets();
-                return Ok(tickets);
+                return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
             }
 
+            int? customerId = null;
+            int? agentId = null;
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
             if (User.IsInRole("Customer"))
             {
-                var tickets = await _ticketService.GetTicketsByCustomerId(userId);
-                return Ok(tickets);
+                customerId = userId;
             }
-
-            if (User.IsInRole("Agent"))
+            else if(User.IsInRole("Agent"))
             {
-                var tickets = await _ticketService.GetTicketsByAgentId(userId);
-                return Ok(tickets);
+                agentId = userId;
             }
 
-            return Forbid();
+            var tickets = await _ticketService.GetFilteredTickets(
+                filter,
+                customerId,
+                agentId);
+
+            return Ok(tickets);
         }
 
         [HttpGet("{id}")]

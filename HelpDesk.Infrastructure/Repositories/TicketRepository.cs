@@ -1,4 +1,5 @@
-﻿using HelpDesk.Application.Interfaces.Tickets;
+﻿using HelpDesk.Application.DTOs.Ticket;
+using HelpDesk.Application.Interfaces.Tickets;
 using HelpDesk.Domain.Entities;
 using HelpDesk.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -66,6 +67,55 @@ namespace HelpDesk.Infrastructure.Repositories
         public async Task SaveChanges()
         {
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<(List<Ticket> Tickets, int totalFilteredRecords)> GetFilteredTickets( TicketFilterRequestDto filter, int? customerId = null, int? agentId = null )
+        {
+            var query = _context.Tickets
+                .Include(t => t.Customer)
+                .Include(t => t.AssignedAgent)
+                .Include(t => t.Category)
+                .AsQueryable();
+
+            if (customerId.HasValue)
+            {
+                query = query.Where(t => t.CustomerId == customerId.Value);
+            }
+
+            if (agentId.HasValue)
+            {
+                query = query.Where(t => t.AssignedAgentId == agentId.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.Search))
+            {
+                query = query.Where(t => t.Title.Contains(filter.Search));
+            }
+
+            if (filter.Status.HasValue)
+            {
+                query = query.Where(t => t.Status == filter.Status.Value);
+            }
+
+            if (filter.Priority.HasValue)
+            {
+                query = query.Where(t => t.Priority == filter.Priority.Value);
+            }
+
+            if (filter.CategoryId.HasValue)
+            {
+                query = query.Where(t => t.CategoryId == filter.CategoryId.Value);
+            }
+
+            var totalFilteredRecords = await query.CountAsync();
+
+            var tickets = await query
+                .OrderByDescending(t => t.CreatedAt)
+                .Skip((filter.CurrentPage - 1) * filter.PageSize)
+                .Take(filter.PageSize)
+                .ToListAsync();
+
+            return (tickets, totalFilteredRecords);
         }
     }
 }

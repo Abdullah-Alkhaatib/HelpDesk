@@ -1,4 +1,5 @@
-﻿using HelpDesk.Domain.Entities;
+﻿using HelpDesk.Application.DTOs.Ticket;
+using HelpDesk.Domain.Entities;
 
 namespace HelpDesk.Application.Interfaces.Tickets
 {
@@ -17,5 +18,7 @@ namespace HelpDesk.Application.Interfaces.Tickets
         Task UpdateTicket(Ticket ticket);
 
         Task SaveChanges();
+
+        Task<(List<Ticket> Tickets, int totalFilteredRecords)> GetFilteredTickets( TicketFilterRequestDto filter, int? customerId = null, int? agentId = null);
     }
 }

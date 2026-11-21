@@ -18,4 +18,6 @@ public interface ITicketService
     Task UpdateTicketStatus(int ticketId, TicketStatus status, int userId, bool isAdmin);
 
     Task UpdateTicketPriority(int ticketId, TicketPriority priority);
+
+    Task<PagedTicketResponseDto> GetFilteredTickets( TicketFilterRequestDto filter, int? customerId = null, int? agentId = null );
 }

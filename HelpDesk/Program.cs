@@ -53,6 +53,7 @@ builder.Services.AddScoped<IValidator<CreateTicketDto>, CreateTicketValidator>()
 builder.Services.AddScoped<IValidator<UpdateTicketStatusDto>, UpdateTicketStatusValidator>();
 builder.Services.AddScoped<IValidator<AssignTicketAgentDto>, AssignTicketAgentValidator>();
 builder.Services.AddScoped<IValidator<UpdateTicketPriorityDto>, UpdateTicketPriorityValidator>();
+builder.Services.AddScoped<IValidator<TicketFilterRequestDto>, TicketFilterRequestValidator>();
 
 // JWT Authentication
 builder.Services.AddAuthentication(options =>

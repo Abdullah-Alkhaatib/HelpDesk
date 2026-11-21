@@ -199,5 +199,42 @@ namespace HelpDesk.Application.Services
             await _ticketRepository.UpdateTicket(ticket);
             await _ticketRepository.SaveChanges();
         }
+
+        public async Task<PagedTicketResponseDto> GetFilteredTickets(
+    TicketFilterRequestDto filter,
+    int? customerId = null,
+    int? agentId = null)
+        {
+            var result = await _ticketRepository.GetFilteredTickets(
+                filter,
+                customerId,
+                agentId);
+
+            return new PagedTicketResponseDto
+            {
+                Tickets = result.Tickets.Select(t => new TicketResponseDto
+                {
+                    Id = t.Id,
+                    Title = t.Title,
+                    Description = t.Description,
+                    CustomerId = t.CustomerId,
+                    CustomerName = t.Customer.FullName,
+                    AssignedAgentId = t.AssignedAgentId,
+                    AssignedAgentName = t.AssignedAgent?.FullName,
+                    CategoryId = t.CategoryId,
+                    CategoryName = t.Category.Name,
+                    Status = t.Status,
+                    Priority = t.Priority,
+                    CreatedAt = t.CreatedAt,
+                    UpdatedAt = t.UpdatedAt,
+                    ResolvedAt = t.ResolvedAt
+                }).ToList(),
+
+                CurrentPage = filter.CurrentPage,
+                PageSize = filter.PageSize,
+                totalFilteredRecords = result.totalFilteredRecords,
+                TotalPages = (int)Math.Ceiling((double)result.totalFilteredRecords / filter.PageSize)
+            };
+        }
     }
 }
