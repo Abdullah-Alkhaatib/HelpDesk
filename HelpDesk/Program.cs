@@ -1,5 +1,6 @@
 using FluentValidation;
 using HelpDesk.API.Middleware;
+using HelpDesk.API.RealTime;
 using HelpDesk.Application.DTOs.Auth;
 using HelpDesk.Application.DTOs.Category;
 using HelpDesk.Application.DTOs.Ticket;
@@ -28,6 +29,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddSignalR();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 //builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
@@ -85,6 +87,24 @@ builder.Services.AddAuthentication(options =>
             )
         )
     };
+
+    options.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var accessToken = context.Request.Query["access_token"];
+
+            var path = context.HttpContext.Request.Path;
+
+            if (!string.IsNullOrEmpty(accessToken) &&
+                path.StartsWithSegments("/ticketChat"))
+            {
+                context.Token = accessToken;
+            }
+
+            return Task.CompletedTask;
+        }
+    };
 });
 
 var app = builder.Build();
@@ -106,5 +126,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapHub<TicketChat>("/ticketChat");
 
 app.Run();
