@@ -90,8 +90,30 @@ namespace HelpDesk.Application.Services
                 throw new KeyNotFoundException("Category not found.");
             }
 
+            if(!category.IsActive)
+            {
+                throw new InvalidOperationException("Category is already deactivated.");
+            }
+
             category.IsActive = false;
 
+            await _categoryRepository.SaveChanges();
+        }
+
+        public async Task ActivateCategory(int id)
+        {
+            var category = await _categoryRepository.GetCategoryById(id);
+            if(category == null)
+            {
+                throw new KeyNotFoundException("Category not found.");
+            }
+
+            if (category.IsActive)
+            {
+                throw new InvalidOperationException("Category is already active.");
+            }
+
+            category.IsActive = true;
             await _categoryRepository.SaveChanges();
         }
     }

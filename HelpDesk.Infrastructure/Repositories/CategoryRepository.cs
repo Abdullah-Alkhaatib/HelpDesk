@@ -23,7 +23,9 @@ namespace HelpDesk.Infrastructure.Repositories
                 query = query.Where(c => c.IsActive);
             }
 
-            return await query.ToListAsync();
+            return await query
+                .OrderBy(c => c.Id)
+                .ToListAsync();
         }
 
         public async Task<Category?> GetCategoryById(int id)

@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
-
 import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
 import DashboardLayout from "./components/layout/DashboardLayout";
@@ -8,6 +7,7 @@ import Dashboard from "./pages/dashboard/Dashboard";
 import PrivateRoute from "./components/common/PrivateRoute";
 import GuestRoute from "./components/common/GuestRoute";
 import { getToken } from "./services/tokenService";
+import Categories from "./pages/categories/Categories";
 
 function App() {
   return (
@@ -38,6 +38,7 @@ function App() {
           <Route element={<PrivateRoute />}>
             <Route path="/dashboard" element={<DashboardLayout />}>
               <Route index element={<Dashboard />} />
+              <Route path="categories" element={<Categories />} />
             </Route>
           </Route>
 

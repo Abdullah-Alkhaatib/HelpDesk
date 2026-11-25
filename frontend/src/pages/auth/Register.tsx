@@ -1,8 +1,7 @@
-
+import "./Register.css";
 import { useState } from "react";
 import { register } from "../../services/authService";
 import type { RegisterDto } from "../../types/auth";
-import "./Register.css";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router-dom";
 

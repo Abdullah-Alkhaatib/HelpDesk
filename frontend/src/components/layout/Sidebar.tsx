@@ -15,9 +15,9 @@ function Sidebar() {
             <nav>
                 {role === "Admin" && (
                     <>
-                        <NavLink to="/dashboard">Dashboard</NavLink>
+                        <NavLink to="/dashboard" end>Dashboard</NavLink>
                         <NavLink to="/users">Users</NavLink>
-                        <NavLink to="/categories">Categories</NavLink>
+                        <NavLink to="/dashboard/categories">Categories</NavLink>
                         <NavLink to="/tickets">Tickets</NavLink>
                     </>
                 )}

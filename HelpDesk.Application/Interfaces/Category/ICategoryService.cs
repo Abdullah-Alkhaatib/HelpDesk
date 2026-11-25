@@ -13,5 +13,7 @@ namespace HelpDesk.Application.Interfaces
         Task UpdateCategory(int id, UpdateCategoryDto categoryDto);
 
         Task DeactivateCategory(int id);
+
+        Task ActivateCategory(int id);
     }
 }

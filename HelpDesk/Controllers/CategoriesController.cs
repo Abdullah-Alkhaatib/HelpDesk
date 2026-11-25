@@ -87,5 +87,14 @@ namespace HelpDesk.API.Controllers
 
             return Ok("Category deactivated successfully.");
         }
+
+        [HttpPatch("{id}/activate")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> ActivateCategory(int id)
+        {
+            await _categoryService.ActivateCategory(id);
+
+            return Ok("Category activated successfully.");
+        }
     }
 }
