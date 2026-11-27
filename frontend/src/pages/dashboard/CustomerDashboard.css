@@ -1,0 +1,64 @@
+.customer-dashboard {
+    padding: 25px;
+}
+
+.customer-dashboard-header {
+    margin-bottom: 28px;
+}
+
+.customer-dashboard-header h2 {
+    font-size: 25px;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.customer-dashboard-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.customer-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.customer-stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    transition: 0.2s ease;
+}
+
+.customer-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.customer-stat-card span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.customer-stat-card h3 {
+    color: #1e293b;
+    font-size: 30px;
+    margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+    .customer-dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .customer-dashboard {
+        padding: 15px;
+    }
+
+    .customer-dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,143 @@
+.admin-dashboard-content {
+    padding: 25px;
+}
+
+.admin-dashboard-header {
+    margin-bottom: 30px;
+}
+
+.admin-dashboard-header h2 {
+    font-size: 25px;
+    color: #1e293b;
+    margin-bottom: 7px;
+}
+
+.admin-dashboard-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.dashboard-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dashboard-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard-stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-stat-icon.total-tickets {
+    color: #2563eb;
+}
+
+.dashboard-stat-icon.open-tickets {
+    color: #d97706;
+}
+
+.dashboard-stat-icon.in-progress-tickets {
+    color: #0f766e;
+}
+
+.dashboard-stat-icon.resolved-tickets {
+    color: #16a34a;
+}
+
+.dashboard-stat-icon.closed-tickets {
+    color: #475569;
+}
+
+.dashboard-stat-icon.total-customers {
+    color: #7c3aed;
+}
+
+.dashboard-stat-icon.total-agents {
+    color: #ea580c;
+}
+
+.dashboard-stat-card>div:last-child {
+    min-width: 0;
+}
+
+.dashboard-stat-card h3 {
+    line-height: 1.2;
+}
+
+.total-tickets {
+    background: #dbeafe;
+}
+
+.open-tickets {
+    background: #fef3c7;
+}
+
+.in-progress-tickets {
+    background: #ccfbf1;
+}
+
+.resolved-tickets {
+    background: #dcfce7;
+}
+
+.closed-tickets {
+    background: #f1f5f9;
+}
+
+.total-customers {
+    background: #ede9fe;
+}
+
+.total-agents {
+    background: #ffedd5;
+}
+
+.dashboard-stat-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.dashboard-stat-card h3 {
+    color: #1e293b;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+@media (max-width: 992px) {
+    .dashboard-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-dashboard-content {
+        padding: 16px;
+    }
+
+    .dashboard-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

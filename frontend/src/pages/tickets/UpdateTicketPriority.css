@@ -1,0 +1,67 @@
+.update-priority-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.update-priority-modal {
+    background: #fff;
+    width: 420px;
+    max-width: 90%;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.update-priority-modal h3 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.update-priority-modal select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.update-priority-modal select:focus {
+    border-color: #3b82f6;
+}
+
+.update-priority-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.update-priority-actions button {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.update-priority-actions button:first-child {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.update-priority-actions button:last-child {
+    background: #2563eb;
+    color: #fff;
+}
+
+.update-priority-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

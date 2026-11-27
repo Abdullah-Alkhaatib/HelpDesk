@@ -87,9 +87,14 @@ namespace HelpDesk.Infrastructure.Repositories
                 query = query.Where(t => t.AssignedAgentId == agentId.Value);
             }
 
+            //if (!string.IsNullOrWhiteSpace(filter.Search))
+            //{
+            //    query = query.Where(t => t.Title.Contains(filter.Search));
+            //}
             if (!string.IsNullOrWhiteSpace(filter.Search))
             {
-                query = query.Where(t => t.Title.Contains(filter.Search));
+                query = query.Where(t =>
+                    EF.Functions.ILike(t.Title, $"%{filter.Search}%"));
             }
 
             if (filter.Status.HasValue)
@@ -110,12 +115,37 @@ namespace HelpDesk.Infrastructure.Repositories
             var totalFilteredRecords = await query.CountAsync();
 
             var tickets = await query
-                .OrderByDescending(t => t.CreatedAt)
+                .OrderBy(t => t.Id)
                 .Skip((filter.CurrentPage - 1) * filter.PageSize)
                 .Take(filter.PageSize)
                 .ToListAsync();
 
             return (tickets, totalFilteredRecords);
+        }
+
+        public async Task<List<Ticket>> GetRecentTicketsByCustomerId(int customerId)
+        {
+            return await _context.Tickets
+                .Where(t => t.CustomerId == customerId)
+                .Include(t => t.Customer)
+                .Include(t => t.Category)
+                .Include(t => t.AssignedAgent)
+                //.OrderByDescending(t => t.CreatedAt)
+                .OrderBy(t => t.Id)
+                .Take(5)
+                .ToListAsync();
+        }
+
+        public async Task<List<Ticket>> GetRecentTicketsByAgentId(int agentId)
+        {
+            return await _context.Tickets
+                .Where(t => t.AssignedAgentId == agentId)
+                .Include(t => t.Customer)
+                .Include(t => t.Category)
+                //.OrderByDescending(t => t.CreatedAt)
+                .OrderBy(t => t.Id)
+                .Take(5)
+                .ToListAsync();
         }
     }
 }

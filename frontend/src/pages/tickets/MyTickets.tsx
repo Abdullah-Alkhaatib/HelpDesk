@@ -1,0 +1,151 @@
+import "./MyTickets.css";
+import { useEffect, useState } from "react";
+import { getMyTickets } from "../../services/ticketService";
+import type { GetTicket } from "../../types/ticket";
+import { useNavigate } from "react-router-dom";
+
+function MyTickets() {
+
+    const [tickets, setTickets] = useState<GetTicket[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        fetchTickets();
+    }, []);
+
+    const fetchTickets = async () => {
+        try {
+            setLoading(true);
+
+            const data = await getMyTickets({
+                currentPage: 1,
+                pageSize: 10
+            });
+
+            setTickets(data.tickets);
+
+        } catch (error) {
+            console.error("Failed to fetch tickets:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const getStatusName = (status: number) => {
+        switch (status) {
+            case 0: return "Open";
+            case 1: return "In Progress";
+            case 2: return "Resolved";
+            case 3: return "Closed";
+            default: return "Unknown";
+        }
+    };
+
+    const getPriorityName = (priority: number) => {
+        switch (priority) {
+            case 0: return "Low";
+            case 1: return "Medium";
+            case 2: return "High";
+            case 3: return "Urgent";
+            default: return "Unknown";
+        }
+    };
+
+    const getStatusClass = (status: number) => {
+        switch (status) {
+            case 0: return "status-open";
+            case 1: return "status-progress";
+            case 2: return "status-resolved";
+            case 3: return "status-closed";
+            default: return "";
+        }
+    };
+
+    const getPriorityClass = (priority: number) => {
+        switch (priority) {
+            case 0: return "priority-low";
+            case 1: return "priority-medium";
+            case 2: return "priority-high";
+            case 3: return "priority-urgent";
+            default: return "";
+        }
+    };
+
+    return (
+        <div className="my-tickets-page">
+
+            <div className="my-tickets-header">
+                <div>
+                    <h2>My Tickets</h2>
+                    <p>Track and manage your support requests.</p>
+                </div>
+            </div>
+
+            <div className="my-tickets-content">
+
+                {loading ? (
+                    <div className="tickets-message">
+                        Loading tickets...
+                    </div>
+                ) : tickets.length === 0 ? (
+                    <div className="tickets-message">
+                        <h3>No tickets found</h3>
+                        <p>You haven't created any support tickets yet.</p>
+                    </div>
+                ) : (
+                    <div className="tickets-list">
+
+                        {tickets.map(ticket => (
+                            <div className="ticket-item"
+                                key={ticket.id}
+                                onClick={() => navigate(`/dashboard/tickets/${ticket.id}`)}
+                                style={{ cursor: "pointer" }}
+                            >
+
+                                <div className="ticket-item-header">
+                                    <div>
+                                        <span className="ticket-number">
+                                            TICKET {ticket.id}
+                                        </span>
+
+                                        <h3>{ticket.title}</h3>
+
+                                        <p>{ticket.categoryName}</p>
+                                    </div>
+
+                                    <span className={`ticket-status ${getStatusClass(ticket.status)}`}>
+                                        {getStatusName(ticket.status)}
+                                    </span>
+                                </div>
+
+                                <div className="ticket-item-footer">
+
+                                    <div className="ticket-priority">
+                                        <span>Priority:</span>
+
+                                        <span className={`priority-badge ${getPriorityClass(ticket.priority)}`}>
+                                            {getPriorityName(ticket.priority)}
+                                        </span>
+                                    </div>
+
+                                    <span className="ticket-date">
+                                        {new Date(ticket.createdAt).toLocaleDateString()}
+                                    </span>
+
+                                </div>
+
+                            </div>
+                        ))}
+
+                    </div>
+                )}
+
+            </div>
+
+        </div>
+    );
+}
+
+export default MyTickets;

@@ -20,5 +20,9 @@ namespace HelpDesk.Application.Interfaces.Tickets
         Task SaveChanges();
 
         Task<(List<Ticket> Tickets, int totalFilteredRecords)> GetFilteredTickets( TicketFilterRequestDto filter, int? customerId = null, int? agentId = null);
+
+        Task<List<Ticket>> GetRecentTicketsByCustomerId(int customerId);
+
+        Task<List<Ticket>> GetRecentTicketsByAgentId(int agentId);
     }
 }

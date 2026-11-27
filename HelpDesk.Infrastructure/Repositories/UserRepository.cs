@@ -24,6 +24,18 @@ namespace HelpDesk.Infrastructure.Repositories
             return await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
         }
 
+        public async Task<List<User>> GetAllAsync()
+        {
+            return await _context.Users
+                .OrderBy(u => u.Id)
+                .ToListAsync();
+        }
+
+        public async Task<bool> ExistsByEmailAsync(string email, int? excludeId = null)
+        {
+            return await _context.Users.AnyAsync(u => u.Email.ToLower() == email.ToLower() && (excludeId == null || u.Id != excludeId));
+        }
+
         public async Task AddAsync(User user)
         {
             await _context.Users.AddAsync(user);

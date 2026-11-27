@@ -5,17 +5,21 @@ using HelpDesk.Application.DTOs.Auth;
 using HelpDesk.Application.DTOs.Category;
 using HelpDesk.Application.DTOs.Ticket;
 using HelpDesk.Application.DTOs.TicketMessage;
+using HelpDesk.Application.DTOs.User;
 using HelpDesk.Application.Interfaces;
 using HelpDesk.Application.Interfaces.Auth;
+using HelpDesk.Application.Interfaces.Dashboard;
 using HelpDesk.Application.Interfaces.Repositories;
 using HelpDesk.Application.Interfaces.TicketMessages;
 using HelpDesk.Application.Interfaces.Tickets;
+using HelpDesk.Application.Interfaces.User;
 using HelpDesk.Application.Services;
 using HelpDesk.Application.Validators;
 using HelpDesk.Application.Validators.Auth;
 using HelpDesk.Application.Validators.Category;
 using HelpDesk.Application.Validators.Ticket;
 using HelpDesk.Application.Validators.TicketMessage;
+using HelpDesk.Application.Validators.User;
 using HelpDesk.Infrastructure.Persistence;
 using HelpDesk.Infrastructure.Repositories;
 using HelpDesk.Infrastructure.Security;
@@ -62,6 +66,9 @@ builder.Services.AddScoped<IValidator<TicketFilterRequestDto>, TicketFilterReque
 builder.Services.AddScoped<ITicketMessageRepository, TicketMessageRepository>();
 builder.Services.AddScoped<ITicketMessageService, TicketMessageService>();
 builder.Services.AddScoped<IValidator<SendTicketMessageDto>, SendTicketMessageValidator>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IValidator<UpdateUserDto>, UpdateUserValidator>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 // JWT Authentication
 builder.Services.AddAuthentication(options =>

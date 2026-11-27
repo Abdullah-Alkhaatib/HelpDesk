@@ -1,0 +1,260 @@
+.agent-tickets-page {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 10px 0 35px;
+    color: #1e293b;
+}
+
+.agent-tickets-header {
+    margin-bottom: 28px;
+}
+
+.agent-tickets-header h2 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #172033;
+    margin-bottom: 9px;
+    letter-spacing: -0.5px;
+}
+
+.agent-tickets-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.agent-tickets-content .tickets-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.agent-tickets-content .ticket-item {
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 13px;
+    padding: 23px 25px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+    transition: all 0.2s ease;
+}
+
+.agent-tickets-content .ticket-item:hover {
+    border-color: #c7d2fe;
+    box-shadow: 0 7px 22px rgba(15, 23, 42, 0.06);
+    transform: translateY(-2px);
+}
+
+.agent-tickets-content .ticket-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.agent-tickets-content .ticket-number {
+    display: inline-block;
+    color: #6366f1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.agent-tickets-content .ticket-item-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 7px;
+}
+
+.agent-tickets-content .ticket-item-header p {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.agent-tickets-content .ticket-status,
+.agent-tickets-content .priority-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.agent-tickets-content .status-open {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.agent-tickets-content .status-progress {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.agent-tickets-content .status-resolved {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.agent-tickets-content .status-closed {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.agent-tickets-content .ticket-item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 20px;
+    padding-top: 16px;
+}
+
+.agent-tickets-content .ticket-priority {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.agent-tickets-content .ticket-priority>span:first-child {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.agent-tickets-content .priority-low {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.agent-tickets-content .priority-medium {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.agent-tickets-content .priority-high {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.agent-tickets-content .priority-urgent {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.agent-tickets-content .ticket-date {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.agent-tickets-content .tickets-message {
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 13px;
+    padding: 55px 20px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.agent-tickets-content .tickets-message h3 {
+    color: #334155;
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.agent-tickets-content .tickets-message p {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+
+.ticket-update-status-btn {
+    margin-top: 10px;
+    padding: 9px 16px;
+    background: #eef2ff;
+    color: #4f46e5;
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ticket-update-status-btn:hover:not(:disabled) {
+    background: #4f46e5;
+    color: #ffffff;
+    border-color: #4f46e5;
+}
+
+.ticket-update-status-btn:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+}
+
+
+@media (max-width: 600px) {
+    .agent-tickets-page {
+        padding: 5px 0 25px;
+    }
+
+    .agent-tickets-header h2 {
+        font-size: 23px;
+    }
+
+    .agent-tickets-content .ticket-item {
+        padding: 19px 16px;
+    }
+
+    .agent-tickets-content .ticket-item-header {
+        flex-direction: column;
+    }
+
+    .agent-tickets-content .ticket-item-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.pagination button {
+    padding: 9px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+}
+
+.pagination button:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.pagination span {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+}

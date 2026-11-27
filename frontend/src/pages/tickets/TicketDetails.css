@@ -1,0 +1,137 @@
+.ticket-details-page {
+    padding: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #1e293b;
+}
+
+/* Header */
+.ticket-details-header {
+    background: #ffffff;
+    padding: 30px;
+    border: 1px solid #e8edf4;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.ticket-number {
+    display: inline-block;
+    color: #6366f1;
+    background: #eef2ff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.ticket-details-header h2 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #172033;
+    margin: 18px 0 12px;
+}
+
+.ticket-details-header p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 850px;
+}
+
+/* Details Grid */
+.ticket-details-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ticket-info-item {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 105px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ticket-info-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.ticket-info-item span {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.ticket-info-item strong {
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Loading / Error */
+.ticket-details-message {
+    padding: 50px 20px;
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+}
+
+.ticket-update-status-btn {
+    padding: 10px 18px;
+    background: #eef2ff;
+    color: #4f46e5;
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 24px;
+}
+
+.ticket-update-status-btn:hover {
+    background: #4f46e5;
+    color: #fff;
+    border-color: #4f46e5;
+}
+
+.ticket-update-status-btn:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .ticket-details-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ticket-details-page {
+        padding: 16px;
+    }
+
+    .ticket-details-header {
+        padding: 22px;
+    }
+
+    .ticket-details-header h2 {
+        font-size: 21px;
+    }
+
+    .ticket-details-info {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}

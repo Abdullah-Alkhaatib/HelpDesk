@@ -8,12 +8,19 @@ import PrivateRoute from "./components/common/PrivateRoute";
 import GuestRoute from "./components/common/GuestRoute";
 import { getToken } from "./services/tokenService";
 import Categories from "./pages/categories/Categories";
+import CreateTicket from "./pages/tickets/CreateTicket";
+import MyTickets from "./pages/tickets/MyTickets";
+import AgentTickets from "./pages/tickets/AgentTickets";
+import Users from "./pages/users/Users";
+import AdminTickets from "./pages/tickets/AdminTickets";
+import Agents from "./pages/agents/Agents";
+import TicketDetails from "./pages/tickets/TicketDetails";
 
 function App() {
   return (
     <>
       <ToastContainer
-        position="top-right"
+        position="top-center"
         autoClose={2000}
         theme="colored"
       />
@@ -39,6 +46,13 @@ function App() {
             <Route path="/dashboard" element={<DashboardLayout />}>
               <Route index element={<Dashboard />} />
               <Route path="categories" element={<Categories />} />
+              <Route path="create-ticket" element={<CreateTicket />} />
+              <Route path="my-tickets" element={<MyTickets />} />
+              <Route path="agent-tickets" element={<AgentTickets />} />
+              <Route path="users" element={<Users />} />
+              <Route path="agents" element={<Agents />} />
+              <Route path="tickets" element={<AdminTickets />} />
+              <Route path="tickets/:id" element={<TicketDetails />} />
             </Route>
           </Route>
 

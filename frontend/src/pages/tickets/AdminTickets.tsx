@@ -1,0 +1,260 @@
+import "./AdminTickets.css";
+import { useEffect, useState } from "react";
+import { getAllTickets } from "../../services/ticketService";
+import type { GetTicket } from "../../types/ticket";
+import { toast } from "react-toastify";
+import AssignTicketAgent from "./AssignTicketAgent";
+import UpdateTicketStatus from "./UpdateTicketStatus";
+import UpdateTicketPriority from "./UpdateTicketPriority";
+import type { GetCategory } from "../../types/category";
+import { getCategories } from "../../services/categoryService";
+import TicketFilters from "./TicketFilters";
+
+function AdminTickets() {
+
+    const [tickets, setTickets] = useState<GetTicket[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [selectedTicketId, setSelectedTicketId] = useState<number | null>(null); // State to track the selected ticket for assignment
+    const [selectedStatusTicket, setSelectedStatusTicket] = useState<number | null>(null); // State to track the selected ticket for status update
+    const [selectedPriorityTicket, setSelectedPriorityTicket] = useState<number | null>(null); // State to track the selected ticket for priority update
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [pageSize] = useState(10); // You can adjust the page size as needed
+    const [categories, setCategories] = useState<GetCategory[]>([]);
+    const [search, setSearch] = useState("");
+    const [statusFilter, setStatusFilter] = useState("");
+    const [priorityFilter, setPriorityFilter] = useState("");
+    const [categoryIdFilter, setCategoryIdFilter] = useState("");
+
+    useEffect(() => {
+        const delay = setTimeout(() => {
+            fetchTickets();
+        }, 400);
+
+        return () => clearTimeout(delay);
+    }, [currentPage, search, statusFilter, priorityFilter, categoryIdFilter]);
+
+    useEffect(() => {
+        fetchCategories();
+    }, []);
+
+    const fetchCategories = async () => {
+        try {
+            const data = await getCategories();
+            setCategories(data);
+        }
+        catch (error) {
+            console.error("Failed to fetch categories:", error);
+            toast.error("Failed to load categories.");
+        }
+    };
+
+    const fetchTickets = async () => {
+        try {
+            setLoading(true);
+
+            const data = await getAllTickets({
+                currentPage,
+                pageSize,
+                search: search.trim() || undefined,
+                status: statusFilter === "" ? undefined : Number(statusFilter),
+                priority: priorityFilter === "" ? undefined : Number(priorityFilter),
+                categoryId: categoryIdFilter === "" ? undefined : Number(categoryIdFilter)
+            });
+
+            setTickets(data.tickets);
+            setTotalPages(data.totalPages);
+        }
+        catch (error) {
+            console.error("Failed to fetch tickets:", error);
+            toast.error("Failed to load tickets.");
+        }
+        finally {
+            setLoading(false);
+        }
+    };
+
+    const getStatusName = (status: number) => {
+        switch (status) {
+            case 0: return "Open";
+            case 1: return "In Progress";
+            case 2: return "Resolved";
+            case 3: return "Closed";
+            default: return "Unknown";
+        }
+    };
+
+    const getPriorityName = (priority: number) => {
+        switch (priority) {
+            case 0: return "Low";
+            case 1: return "Medium";
+            case 2: return "High";
+            case 3: return "Urgent";
+            default: return "Unknown";
+        }
+    };
+
+    return (
+        <div className="admin-tickets-content">
+
+            <div className="admin-tickets-header">
+                <div>
+                    <h2>Tickets Management</h2>
+                    <p>View and manage all support tickets.</p>
+                </div>
+            </div>
+
+            <TicketFilters
+                categories={categories}
+                search={search}
+                status={statusFilter}
+                priority={priorityFilter}
+                categoryId={categoryIdFilter}
+                onSearchChange={(value) => {
+                    setSearch(value);
+                    setCurrentPage(1);
+                }}
+                onStatusChange={(value) => {
+                    setStatusFilter(value);
+                    setCurrentPage(1);
+                }}
+                onPriorityChange={(value) => {
+                    setPriorityFilter(value);
+                    setCurrentPage(1);
+                }}
+                onCategoryChange={(value) => {
+                    setCategoryIdFilter(value);
+                    setCurrentPage(1);
+                }}
+                onClearFilters={() => {
+                    setSearch("");
+                    setStatusFilter("");
+                    setPriorityFilter("");
+                    setCategoryIdFilter("");
+                    setCurrentPage(1);
+                }}
+            />
+
+            {loading ? (
+                <p>Loading tickets...</p>
+            ) : tickets.length === 0 ? (
+                <p>No tickets found.</p>
+            ) : (
+                <div className="admin-tickets-table-container">
+                    <table className="admin-tickets-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Customer</th>
+                                <th>Category</th>
+                                <th>Assigned Agent</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {tickets.map(ticket => (
+                                <tr key={ticket.id}>
+                                    <td>{ticket.id}</td>
+                                    <td>{ticket.title}</td>
+                                    <td>{ticket.customerName}</td>
+                                    <td>{ticket.categoryName}</td>
+                                    <td>{ticket.assignedAgentName || "Unassigned"}</td>
+                                    <td>
+                                        <span className={`ticket-status status-${ticket.status}`}>
+                                            {getStatusName(ticket.status)}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span className={`ticket-priority priority-${ticket.priority}`}>
+                                            {getPriorityName(ticket.priority)}
+                                        </span>
+                                    </td>
+                                    <td>{new Date(ticket.createdAt).toLocaleDateString()}</td>
+                                    <td>
+                                        <button
+                                            className="assign-ticket-btn"
+                                            onClick={() => setSelectedTicketId(ticket.id)}
+                                        >
+                                            {ticket.assignedAgentId ? "Reassign" : "Assign"}
+                                        </button>
+
+                                        <button
+                                            className="update-status-btn"
+                                            onClick={() => setSelectedStatusTicket(ticket.id)}
+                                            disabled={ticket.status === 3}
+                                        >
+                                            {ticket.status === 3 ? "Closed" : "Update Status"}
+                                        </button>
+
+                                        <button
+                                            className="update-priority-btn"
+                                            onClick={() => setSelectedPriorityTicket(ticket.id)}
+                                            disabled={ticket.status === 3}
+                                        >
+                                            Update Priority
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+
+            {selectedTicketId !== null && (
+                <AssignTicketAgent
+                    ticketId={selectedTicketId}
+                    onClose={() => setSelectedTicketId(null)}
+                    onAssigned={fetchTickets}
+                />
+            )}
+
+            {selectedStatusTicket !== null && (
+                <UpdateTicketStatus
+                    ticketId={selectedStatusTicket}
+                    currentStatus={tickets.find(t => t.id === selectedStatusTicket)!.status}
+                    onClose={() => setSelectedStatusTicket(null)}
+                    onUpdated={fetchTickets}
+                />
+            )}
+
+            {selectedPriorityTicket !== null && (
+                <UpdateTicketPriority
+                    ticketId={selectedPriorityTicket}
+                    currentPriority={tickets.find(t => t.id === selectedPriorityTicket)!.priority}
+                    onClose={() => setSelectedPriorityTicket(null)}
+                    onUpdated={fetchTickets}
+                />
+            )}
+
+            <div className="pagination">
+                <button
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                >
+                    Previous
+                </button>
+
+                <span>
+                    Page {currentPage} of {totalPages}
+                </span>
+
+                <button
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                >
+                    Next
+                </button>
+            </div>
+
+        </div>
+    );
+}
+
+export default AdminTickets;

@@ -1,0 +1,154 @@
+.admin-tickets-content {
+    padding: 25px;
+}
+
+.admin-tickets-header {
+    margin-bottom: 25px;
+}
+
+.admin-tickets-header h2 {
+    color: #1e293b;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.admin-tickets-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.admin-tickets-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.admin-tickets-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+.admin-tickets-table th,
+.admin-tickets-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.admin-tickets-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-tickets-table td {
+    color: #334155;
+    font-size: 14px;
+}
+
+.admin-tickets-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.admin-tickets-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.assign-ticket-btn {
+    padding: 7px 14px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.assign-ticket-btn:hover {
+    background: #1d4ed8;
+}
+
+.update-status-btn {
+    padding: 7px 14px;
+    background: #0f766e;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+.update-status-btn:hover {
+    background: #115e59;
+}
+
+.update-status-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.update-priority-btn {
+    padding: 7px 14px;
+    background: #d97706;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+.update-priority-btn:hover {
+    background: #b45309;
+}
+
+.update-priority-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.pagination button {
+    padding: 9px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.pagination button:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.pagination span {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+}
