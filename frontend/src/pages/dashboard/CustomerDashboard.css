@@ -1,50 +1,60 @@
 .customer-dashboard {
-    padding: 25px;
+    padding: 4px 0 32px;
+    color: var(--text);
 }
 
 .customer-dashboard-header {
-    margin-bottom: 28px;
+    margin-bottom: 26px;
 }
 
 .customer-dashboard-header h2 {
-    font-size: 25px;
-    color: #1e293b;
-    margin-bottom: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.4px;
 }
 
 .customer-dashboard-header p {
-    color: #64748b;
+    color: var(--muted);
     font-size: 14px;
 }
 
 .customer-dashboard-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
+    margin-bottom: 28px;
 }
 
 .customer-stat-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 24px;
-    transition: 0.2s ease;
+    background: rgba(15, 23, 42, .55);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .2);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 
 .customer-stat-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+    border-color: rgba(255, 255, 255, .13);
 }
 
 .customer-stat-card span {
-    color: #64748b;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 12.5px;
+    display: block;
+    margin-bottom: 10px;
 }
 
 .customer-stat-card h3 {
-    color: #1e293b;
+    color: var(--text);
     font-size: 30px;
-    margin-top: 14px;
+    font-weight: 700;
+    line-height: 1.1;
 }
 
 @media (max-width: 900px) {
@@ -55,7 +65,7 @@
 
 @media (max-width: 550px) {
     .customer-dashboard {
-        padding: 15px;
+        padding: 0 0 20px;
     }
 
     .customer-dashboard-stats {

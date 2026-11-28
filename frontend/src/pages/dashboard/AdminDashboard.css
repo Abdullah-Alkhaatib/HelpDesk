@@ -1,26 +1,29 @@
 .admin-dashboard-content {
-    padding: 25px;
+    padding: 4px 0 32px;
+    color: var(--text);
 }
 
 .admin-dashboard-header {
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .admin-dashboard-header h2 {
-    font-size: 25px;
-    color: #1e293b;
-    margin-bottom: 7px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.4px;
 }
 
 .admin-dashboard-header p {
     font-size: 14px;
-    color: #64748b;
+    color: var(--muted);
 }
 
 .dashboard-stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 18px;
 }
 
 .dashboard-stat-card {
@@ -28,102 +31,81 @@
     align-items: center;
     gap: 16px;
     padding: 22px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: rgba(15, 23, 42, .55);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .2);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 
 .dashboard-stat-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+    border-color: rgba(255, 255, 255, .13);
 }
 
 .dashboard-stat-icon {
     width: 48px;
     height: 48px;
     min-width: 48px;
-    border-radius: 10px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.dashboard-stat-icon.total-tickets {
-    color: #2563eb;
-}
-
-.dashboard-stat-icon.open-tickets {
-    color: #d97706;
-}
-
-.dashboard-stat-icon.in-progress-tickets {
-    color: #0f766e;
-}
-
-.dashboard-stat-icon.resolved-tickets {
-    color: #16a34a;
-}
-
-.dashboard-stat-icon.closed-tickets {
-    color: #475569;
-}
-
-.dashboard-stat-icon.total-customers {
-    color: #7c3aed;
-}
-
-.dashboard-stat-icon.total-agents {
-    color: #ea580c;
-}
-
-.dashboard-stat-card>div:last-child {
-    min-width: 0;
-}
-
-.dashboard-stat-card h3 {
-    line-height: 1.2;
-}
-
+/* Icon background variants */
 .total-tickets {
-    background: #dbeafe;
+    background: rgba(59, 130, 246, .18);
+    color: #60a5fa;
 }
 
 .open-tickets {
-    background: #fef3c7;
+    background: rgba(245, 158, 11, .18);
+    color: #fbbf24;
 }
 
 .in-progress-tickets {
-    background: #ccfbf1;
+    background: rgba(20, 184, 166, .18);
+    color: #2dd4bf;
 }
 
 .resolved-tickets {
-    background: #dcfce7;
+    background: rgba(34, 197, 94, .18);
+    color: #4ade80;
 }
 
 .closed-tickets {
-    background: #f1f5f9;
+    background: rgba(100, 116, 139, .18);
+    color: #94a3b8;
 }
 
 .total-customers {
-    background: #ede9fe;
+    background: rgba(124, 58, 237, .18);
+    color: #a78bfa;
 }
 
 .total-agents {
-    background: #ffedd5;
+    background: rgba(249, 115, 22, .18);
+    color: #fb923c;
+}
+
+.dashboard-stat-card > div:last-child {
+    min-width: 0;
 }
 
 .dashboard-stat-card p {
-    color: #64748b;
-    font-size: 13px;
-    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-bottom: 6px;
 }
 
 .dashboard-stat-card h3 {
-    color: #1e293b;
-    font-size: 27px;
+    color: var(--text);
+    font-size: 28px;
     font-weight: 700;
+    line-height: 1.1;
 }
 
 @media (max-width: 992px) {
@@ -134,7 +116,7 @@
 
 @media (max-width: 576px) {
     .admin-dashboard-content {
-        padding: 16px;
+        padding: 0 0 20px;
     }
 
     .dashboard-stats-grid {

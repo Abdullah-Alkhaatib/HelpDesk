@@ -1,119 +1,117 @@
 .create-ticket-page {
-    max-width: 1000px;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 12px 0 35px;
-    color: #1e293b;
+    padding: 4px 0 32px;
+    color: var(--text);
 }
 
-/* Page Header */
-
 .create-ticket-page h2 {
-    font-size: 27px;
+    font-size: 23px;
     font-weight: 700;
-    color: #172033;
-    margin-bottom: 25px;
-    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 22px;
+    letter-spacing: -0.4px;
 }
 
 /* Form */
-
 .create-ticket-page form {
-    background: #ffffff;
-    border: 1px solid #e8edf4;
-    border-radius: 14px;
-    padding: 32px;
-    box-shadow: 0 5px 22px rgba(15, 23, 42, 0.04);
+    background: rgba(15, 23, 42, .55);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, .22);
     display: flex;
     flex-direction: column;
-    gap: 23px;
+    gap: 20px;
 }
 
 /* Form Groups */
-
-.create-ticket-page form>div {
+.create-ticket-page form > div {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
 }
 
 .create-ticket-page label {
     font-size: 13px;
     font-weight: 600;
-    color: #334155;
+    color: rgba(229, 231, 235, .85);
 }
 
 .create-ticket-page input,
 .create-ticket-page textarea,
 .create-ticket-page select {
     width: 100%;
-    border: 1px solid #e2e8f0;
-    border-radius: 9px;
-    padding: 12px 14px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 10px;
+    padding: 11px 14px;
     font-family: inherit;
-    font-size: 13px;
-    color: #334155;
-    background: #ffffff;
+    font-size: 13.5px;
+    color: var(--text);
+    background: rgba(2, 6, 23, .40);
     outline: none;
-    transition: all 0.2s ease;
+    transition: border-color .2s ease, box-shadow .2s ease;
 }
 
 .create-ticket-page input,
 .create-ticket-page select {
-    height: 46px;
+    height: 44px;
 }
 
 .create-ticket-page textarea {
-    min-height: 140px;
+    min-height: 130px;
     resize: vertical;
     line-height: 1.6;
 }
 
 .create-ticket-page input::placeholder,
 .create-ticket-page textarea::placeholder {
-    color: #a0aec0;
+    color: rgba(156, 163, 175, .6);
 }
-
-/* Focus */
 
 .create-ticket-page input:focus,
 .create-ticket-page textarea:focus,
 .create-ticket-page select:focus {
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    border-color: rgba(124, 58, 237, .65);
+    box-shadow: 0 0 0 4px var(--ring);
 }
-
-/* Select */
 
 .create-ticket-page select {
     cursor: pointer;
 }
 
 .create-ticket-page select:disabled {
-    background: #f8fafc;
+    opacity: .5;
     cursor: not-allowed;
 }
 
-/* Button */
+.create-ticket-page select option {
+    background: #0f172a;
+    color: var(--text);
+}
 
+/* Button */
 .create-ticket-page button {
     align-self: flex-end;
-    min-width: 155px;
-    height: 45px;
+    min-width: 150px;
+    height: 44px;
     padding: 0 22px;
     border: none;
-    border-radius: 9px;
-    background: #4f46e5;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 600;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), rgba(124, 58, 237, .65));
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all .2s ease;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, .25);
 }
 
 .create-ticket-page button:hover {
-    background: #4338ca;
+    filter: brightness(1.1);
     transform: translateY(-1px);
-    box-shadow: 0 5px 14px rgba(79, 70, 229, 0.2);
 }
 
 .create-ticket-page button:active {
@@ -121,26 +119,25 @@
 }
 
 .create-ticket-page button:disabled {
-    opacity: 0.6;
+    opacity: .6;
     cursor: not-allowed;
     transform: none;
     box-shadow: none;
 }
 
 /* Responsive */
-
 @media (max-width: 650px) {
     .create-ticket-page {
-        padding: 5px 0 25px;
+        padding: 0 0 20px;
     }
 
     .create-ticket-page h2 {
-        font-size: 23px;
+        font-size: 20px;
     }
 
     .create-ticket-page form {
-        padding: 22px 17px;
-        gap: 20px;
+        padding: 20px 16px;
+        gap: 18px;
     }
 
     .create-ticket-page button {

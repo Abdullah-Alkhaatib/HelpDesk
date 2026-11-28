@@ -1,50 +1,58 @@
 .sidebar {
-    width: 250px;
+    width: 252px;
     min-height: 100vh;
-    background-color: #172554;
-    color: white;
-    padding: 25px 15px;
+    background: rgba(10, 16, 32, 0.92);
+    border-right: 1px solid var(--border);
+    color: var(--text);
+    padding: 24px 14px;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-}
-
-.sidebar-logo {
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
+    backdrop-filter: blur(12px);
 }
 
 .sidebar-logo {
     text-decoration: none;
     color: white;
     cursor: pointer;
-    font-size: 26px;
-    font-weight: bold;
-    margin-bottom: 35px;
-    padding: 10px 15px;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 32px;
+    padding: 10px 14px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #fff, rgba(124, 58, 237, .85));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 5px;
 }
 
 .sidebar nav a {
     text-decoration: none;
-    color: #cbd5e1;
-    padding: 13px 15px;
-    border-radius: 8px;
-    transition: 0.2s;
+    color: var(--muted);
+    padding: 11px 14px;
+    border-radius: 10px;
+    transition: background .18s ease, color .18s ease;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .sidebar nav a:hover {
-    background-color: #263b70;
-    color: white;
+    background: rgba(255, 255, 255, .06);
+    color: var(--text);
 }
 
 .sidebar nav a.active {
-    background-color: #3b5bdb;
-    color: white;
+    background: linear-gradient(135deg, var(--primary), rgba(124, 58, 237, .55));
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, .25);
 }

@@ -1,7 +1,8 @@
 .update-status-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.5);
+    background: rgba(5, 10, 24, .75);
+    backdrop-filter: blur(6px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -9,59 +10,90 @@
 }
 
 .update-status-modal {
-    background: #fff;
+    background: rgba(15, 23, 42, .92);
+    border: 1px solid var(--border);
     width: 420px;
-    max-width: 90%;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    max-width: 92%;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+    backdrop-filter: blur(14px);
+    animation: modalFadeIn .2s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .update-status-modal h3 {
-    color: #1e293b;
+    color: var(--text);
     font-size: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .update-status-modal select {
     width: 100%;
-    padding: 11px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
+    padding: 11px 13px;
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 10px;
     font-size: 14px;
     outline: none;
+    background: rgba(2, 6, 23, .40);
+    color: var(--text);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.update-status-modal select option {
+    background: #0f172a;
+    color: var(--text);
 }
 
 .update-status-modal select:focus {
-    border-color: #3b82f6;
+    border-color: rgba(124, 58, 237, .65);
+    box-shadow: 0 0 0 4px var(--ring);
 }
 
 .update-status-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 25px;
+    margin-top: 22px;
 }
 
 .update-status-actions button {
     padding: 9px 18px;
     border: none;
-    border-radius: 7px;
+    border-radius: 9px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all .18s ease;
 }
 
 .update-status-actions button:first-child {
-    background: #e2e8f0;
-    color: #334155;
+    background: rgba(255, 255, 255, .07);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.update-status-actions button:first-child:hover {
+    background: rgba(255, 255, 255, .12);
+    color: var(--text);
 }
 
 .update-status-actions button:last-child {
-    background: #2563eb;
+    background: linear-gradient(135deg, var(--primary), rgba(124, 58, 237, .65));
     color: #fff;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, .25);
+}
+
+.update-status-actions button:last-child:hover {
+    filter: brightness(1.1);
 }
 
 .update-status-actions button:disabled {
-    opacity: 0.6;
+    opacity: .5;
     cursor: not-allowed;
+    filter: none;
 }

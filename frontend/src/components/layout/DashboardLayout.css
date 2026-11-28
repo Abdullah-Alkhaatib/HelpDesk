@@ -1,7 +1,7 @@
 .dashboard-layout {
     display: flex;
     min-height: 100vh;
-    background-color: #f5f7fb;
+    background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
 }
 
 .dashboard-content {
@@ -13,5 +13,5 @@
 
 .dashboard-main {
     flex: 1;
-    padding: 30px;
+    padding: 28px;
 }

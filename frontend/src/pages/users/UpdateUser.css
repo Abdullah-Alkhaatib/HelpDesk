@@ -1,7 +1,8 @@
 .update-user-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.55);
+    background: rgba(5, 10, 24, .75);
+    backdrop-filter: blur(6px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -10,93 +11,129 @@
 }
 
 .update-user-modal {
-    background: #ffffff;
+    background: rgba(15, 23, 42, .92);
+    border: 1px solid var(--border);
     width: 100%;
     max-width: 480px;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+    backdrop-filter: blur(14px);
+    animation: updateUserFadeIn .2s ease;
+}
+
+@keyframes updateUserFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .update-user-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .update-user-header h2 {
-    font-size: 22px;
-    color: #1e293b;
+    font-size: 21px;
+    color: var(--text);
 }
 
 .update-user-header button {
     border: none;
-    background: transparent;
-    font-size: 27px;
-    color: #64748b;
+    background: rgba(255, 255, 255, .07);
+    font-size: 22px;
+    color: var(--muted);
     cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.update-user-header button:hover {
+    background: rgba(255, 255, 255, .13);
+    color: var(--text);
 }
 
 .update-user-field {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 18px;
+    gap: 7px;
+    margin-bottom: 16px;
 }
 
 .update-user-field label {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-    color: #334155;
+    color: rgba(229, 231, 235, .85);
 }
 
 .update-user-field input,
 .update-user-field select {
     width: 100%;
-    padding: 11px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
+    box-sizing: border-box;
+    padding: 10px 13px;
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 10px;
     outline: none;
-    font-size: 14px;
+    font-size: 13.5px;
+    color: var(--text);
+    background: rgba(2, 6, 23, .40);
+    transition: border-color .2s ease, box-shadow .2s ease;
 }
 
 .update-user-field input:focus,
 .update-user-field select:focus {
-    border-color: #3b82f6;
+    border-color: rgba(124, 58, 237, .65);
+    box-shadow: 0 0 0 4px var(--ring);
+}
+
+.update-user-field select option {
+    background: #0f172a;
+    color: var(--text);
 }
 
 .update-user-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 25px;
+    margin-top: 22px;
 }
 
 .update-user-actions button {
-    padding: 10px 16px;
+    padding: 10px 18px;
     border: none;
-    border-radius: 7px;
+    border-radius: 9px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
+    transition: all .18s ease;
 }
 
 .cancel-btn {
-    background: #e2e8f0;
-    color: #334155;
+    background: rgba(255, 255, 255, .07);
+    color: var(--muted);
+    border: 1px solid var(--border) !important;
+}
+
+.cancel-btn:hover {
+    background: rgba(255, 255, 255, .12);
+    color: var(--text);
 }
 
 .save-btn {
-    background: #2563eb;
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--primary), rgba(124, 58, 237, .65));
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, .25);
 }
 
 .save-btn:hover {
-    background: #1d4ed8;
+    filter: brightness(1.1);
 }
 
 .save-btn:disabled {
-    opacity: 0.6;
+    opacity: .5;
     cursor: not-allowed;
+    filter: none;
 }

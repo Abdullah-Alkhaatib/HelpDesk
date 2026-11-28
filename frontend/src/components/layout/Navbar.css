@@ -1,80 +1,80 @@
 .navbar {
-    height: 72px;
-    background-color: #ffffff;
-    padding: 0 32px;
+    height: 68px;
+    background: rgba(10, 16, 32, 0.80);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #e8edf5;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    backdrop-filter: blur(12px);
 }
 
 .navbar h2 {
-    font-size: 21px;
-    font-weight: 650;
-    color: #172554;
-    letter-spacing: -0.4px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
 }
 
 .navbar-actions {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
 }
 
 .user-info {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
 }
 
 .user-details {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
 }
 
 .user-name {
-    color: #172554;
-    font-size: 14px;
+    color: var(--text);
+    font-size: 13.5px;
     font-weight: 600;
 }
 
 .user-role {
-    color: #64748b;
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 11.5px;
     font-weight: 500;
 }
 
 .navbar-actions button {
-    background-color: #fff1f2;
-    color: #dc2626;
-    border: 1px solid #ffe4e6;
-    padding: 9px 17px;
-    border-radius: 8px;
+    background: rgba(239, 68, 68, .12);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, .22);
+    padding: 8px 16px;
+    border-radius: 9px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all .2s ease;
 }
 
 .navbar-actions button:hover {
-    background-color: #dc2626;
+    background: rgba(239, 68, 68, .85);
     color: white;
-    border-color: #dc2626;
+    border-color: transparent;
 }
 
 @media (max-width: 600px) {
     .navbar {
-        padding: 0 15px;
+        padding: 0 14px;
     }
 
     .navbar h2 {
-        font-size: 17px;
+        font-size: 15px;
     }
 
     .navbar-actions {
-        gap: 12px;
+        gap: 10px;
     }
 
     .user-name {
