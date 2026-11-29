@@ -143,77 +143,73 @@ function AdminTickets() {
             ) : tickets.length === 0 ? (
                 <p>No tickets found.</p>
             ) : (
-                <div className="admin-tickets-table-container">
-                    <table className="admin-tickets-table">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Title</th>
-                                <th>Customer</th>
-                                <th>Category</th>
-                                <th>Assigned Agent</th>
-                                <th>Status</th>
-                                <th>Priority</th>
-                                <th>Created At</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
+                <div className="admin-tickets-list">
+                    {tickets.map(ticket => (
+                        <article className="admin-ticket-card" key={ticket.id}>
+                            <div className="admin-ticket-card-header">
+                                <div className="admin-ticket-heading">
+                                    <span className="admin-ticket-id">Ticket #{ticket.id}</span>
+                                    <h3>{ticket.title}</h3>
+                                </div>
+                                <div className="admin-ticket-badges">
+                                    <span className={`admin-ticket-status status-${ticket.status}`}>
+                                        {getStatusName(ticket.status)}
+                                    </span>
+                                    <span className={`admin-ticket-priority priority-${ticket.priority}`}>
+                                        {getPriorityName(ticket.priority)}
+                                    </span>
+                                </div>
+                            </div>
 
-                        <tbody>
-                            {tickets.map(ticket => (
-                                <tr key={ticket.id}>
-                                    <td>{ticket.id}</td>
-                                    <td>{ticket.title}</td>
-                                    <td>{ticket.customerName}</td>
-                                    <td>{ticket.categoryName}</td>
-                                    <td>{ticket.assignedAgentName || "Unassigned"}</td>
-                                    <td>
-                                        <span className={`ticket-status status-${ticket.status}`}>
-                                            {getStatusName(ticket.status)}
-                                        </span>
-                                    </td>
+                            <dl className="admin-ticket-details">
+                                <div>
+                                    <dt>Customer</dt>
+                                    <dd>{ticket.customerName}</dd>
+                                </div>
+                                <div>
+                                    <dt>Category</dt>
+                                    <dd>{ticket.categoryName}</dd>
+                                </div>
+                                <div>
+                                    <dt>Assigned Agent</dt>
+                                    <dd>{ticket.assignedAgentName || "Unassigned"}</dd>
+                                </div>
+                                <div>
+                                    <dt>Created At</dt>
+                                    <dd>{new Date(ticket.createdAt).toLocaleDateString()}</dd>
+                                </div>
+                            </dl>
 
-                                    <td>
-                                        <span className={`ticket-priority priority-${ticket.priority}`}>
-                                            {getPriorityName(ticket.priority)}
-                                        </span>
-                                    </td>
-                                    <td>{new Date(ticket.createdAt).toLocaleDateString()}</td>
-                                    <td>
-                                        <button
-                                            className="assign-ticket-btn"
-                                            onClick={() => setSelectedTicketId(ticket.id)}
-                                        >
-                                            {ticket.assignedAgentId ? "Reassign" : "Assign"}
-                                        </button>
-
-                                        <button
-                                            className="update-status-btn"
-                                            onClick={() => setSelectedStatusTicket(ticket.id)}
-                                            disabled={ticket.status === 3}
-                                        >
-                                            {ticket.status === 3 ? "Closed" : "Update Status"}
-                                        </button>
-
-                                        <button
-                                            className="update-priority-btn"
-                                            onClick={() => setSelectedPriorityTicket(ticket.id)}
-                                            disabled={ticket.status === 3}
-                                        >
-                                            Update Priority
-                                        </button>
-
-                                        <button
-                                            className="view-chat-btn"
-                                            onClick={() => navigate(`/dashboard/tickets/${ticket.id}`)}
-                                        >
-                                            View Chat
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                            <div className="admin-ticket-actions">
+                                <button
+                                    className="assign-ticket-btn"
+                                    onClick={() => setSelectedTicketId(ticket.id)}
+                                >
+                                    {ticket.assignedAgentId ? "Reassign" : "Assign"}
+                                </button>
+                                <button
+                                    className="update-status-btn"
+                                    onClick={() => setSelectedStatusTicket(ticket.id)}
+                                    disabled={ticket.status === 3}
+                                >
+                                    {ticket.status === 3 ? "Closed" : "Update Status"}
+                                </button>
+                                <button
+                                    className="update-priority-btn"
+                                    onClick={() => setSelectedPriorityTicket(ticket.id)}
+                                    disabled={ticket.status === 3}
+                                >
+                                    Update Priority
+                                </button>
+                                <button
+                                    className="view-chat-btn"
+                                    onClick={() => navigate(`/dashboard/tickets/${ticket.id}`)}
+                                >
+                                    View Chat
+                                </button>
+                            </div>
+                        </article>
+                    ))}
                 </div>
             )}
 
