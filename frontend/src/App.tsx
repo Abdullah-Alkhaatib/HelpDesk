@@ -15,6 +15,7 @@ import Users from "./pages/users/Users";
 import AdminTickets from "./pages/tickets/AdminTickets";
 import Agents from "./pages/agents/Agents";
 import TicketDetails from "./pages/tickets/TicketDetails";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -55,6 +56,9 @@ function App() {
               <Route path="tickets/:id" element={<TicketDetails />} />
             </Route>
           </Route>
+
+          {/* Not Found Route */}
+          <Route path="*" element={<NotFound />} />
 
         </Routes>
       </BrowserRouter>
