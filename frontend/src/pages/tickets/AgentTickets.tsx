@@ -169,7 +169,7 @@ function AgentTickets() {
 
                         {tickets.map(ticket => (
                             <div className="ticket-item" key={ticket.id}
-                                onClick={() => navigate(`/dashboard/tickets/${ticket.id}`)}
+                                onClick={() => navigate(`/tickets/${ticket.id}`)}
                                 style={{ cursor: "pointer" }}
                             >
 

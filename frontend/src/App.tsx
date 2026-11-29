@@ -44,16 +44,16 @@ function App() {
 
           {/* Dashboard Routes - protected */}
           <Route element={<PrivateRoute />}>
-            <Route path="/dashboard" element={<DashboardLayout />}>
-              <Route index element={<Dashboard />} />
-              <Route path="categories" element={<Categories />} />
-              <Route path="create-ticket" element={<CreateTicket />} />
-              <Route path="my-tickets" element={<MyTickets />} />
-              <Route path="agent-tickets" element={<AgentTickets />} />
-              <Route path="users" element={<Users />} />
-              <Route path="agents" element={<Agents />} />
-              <Route path="tickets" element={<AdminTickets />} />
-              <Route path="tickets/:id" element={<TicketDetails />} />
+            <Route element={<DashboardLayout />}>
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/categories" element={<Categories />} />
+              <Route path="/create-ticket" element={<CreateTicket />} />
+              <Route path="/my-tickets" element={<MyTickets />} />
+              <Route path="/agent-tickets" element={<AgentTickets />} />
+              <Route path="/users" element={<Users />} />
+              <Route path="/agents" element={<Agents />} />
+              <Route path="/tickets" element={<AdminTickets />} />
+              <Route path="/tickets/:id" element={<TicketDetails />} />
             </Route>
           </Route>
 

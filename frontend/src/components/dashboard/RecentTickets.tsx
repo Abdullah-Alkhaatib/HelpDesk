@@ -34,7 +34,7 @@ function RecentTickets({ tickets, onTicketUpdated }: RecentTicketsProps) {
                         <div
                             className="recent-ticket-card"
                             key={ticket.id}
-                            onClick={() => navigate(`/dashboard/tickets/${ticket.id}`)}
+                            onClick={() => navigate(`/tickets/${ticket.id}`)}
                         >
                             <div>
                                 <span>{ticket.id}</span>

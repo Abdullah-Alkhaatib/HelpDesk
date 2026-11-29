@@ -203,7 +203,7 @@ function AdminTickets() {
                                 </button>
                                 <button
                                     className="view-chat-btn"
-                                    onClick={() => navigate(`/dashboard/tickets/${ticket.id}`)}
+                                    onClick={() => navigate(`/tickets/${ticket.id}`)}
                                 >
                                     View Chat
                                 </button>

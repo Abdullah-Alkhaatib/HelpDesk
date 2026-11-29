@@ -16,25 +16,25 @@ function Sidebar() {
                 {role === "Admin" && (
                     <>
                         <NavLink to="/dashboard" end>Dashboard</NavLink>
-                        <NavLink to="/dashboard/users">Users</NavLink>
-                        <NavLink to="/dashboard/agents">Agents</NavLink>
-                        <NavLink to="/dashboard/categories">Categories</NavLink>
-                        <NavLink to="/dashboard/tickets">Tickets</NavLink>
+                        <NavLink to="/users">Users</NavLink>
+                        <NavLink to="/agents">Agents</NavLink>
+                        <NavLink to="/categories">Categories</NavLink>
+                        <NavLink to="/tickets">Tickets</NavLink>
                     </>
                 )}
 
                 {role === "Agent" && (
                     <>
                         <NavLink to="/dashboard" end>Dashboard</NavLink>
-                        <NavLink to="/dashboard/agent-tickets">My Tickets</NavLink>
+                        <NavLink to="/agent-tickets">My Tickets</NavLink>
                     </>
                 )}
 
                 {role === "Customer" && (
                     <>
                         <NavLink to="/dashboard" end>Dashboard</NavLink>
-                        <NavLink to="/dashboard/my-tickets">My Tickets</NavLink>
-                        <NavLink to="/dashboard/create-ticket">Create Ticket</NavLink>
+                        <NavLink to="/my-tickets">My Tickets</NavLink>
+                        <NavLink to="/create-ticket">Create Ticket</NavLink>
                     </>
                 )}
             </nav>

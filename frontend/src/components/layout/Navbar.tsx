@@ -14,13 +14,18 @@ function Navbar() {
     const pageTitles: { [key: string]: string } = {
         "/dashboard": "Dashboard",
         "/users": "Users Management",
+        "/agents": "Agents Management",
         "/categories": "Categories Management",
         "/tickets": "Tickets Management",
         "/my-tickets": "My Tickets",
+        "/agent-tickets": "Assigned Tickets",
         "/create-ticket": "Create Ticket"
     };
 
-    const pageTitle = pageTitles[location.pathname] || "Dashboard";
+    const pageTitle =
+        location.pathname.startsWith("/tickets/")
+            ? "Ticket Details"
+            : pageTitles[location.pathname] || "Dashboard";
 
     const handleLogout = () => {
         removeToken();
@@ -45,7 +50,7 @@ function Navbar() {
                 <button onClick={handleLogout}>
                     Logout
                 </button>
-                
+
             </div>
 
         </header>
