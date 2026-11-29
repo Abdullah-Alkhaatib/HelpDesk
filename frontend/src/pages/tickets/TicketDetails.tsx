@@ -6,6 +6,7 @@ import type { GetTicket } from "../../types/ticket";
 import { toast } from "react-toastify";
 import { getRole } from "../../services/tokenService";
 import UpdateTicketStatus from "./UpdateTicketStatus";
+import TicketChat from "../ticketMessage/TicketChat";
 
 function TicketDetails() {
 
@@ -119,6 +120,8 @@ function TicketDetails() {
                 </div>
 
             </div>
+
+            <TicketChat ticketId={ticket.id} />
 
             {showUpdateStatusModal && (
                 <UpdateTicketStatus

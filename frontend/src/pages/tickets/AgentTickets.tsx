@@ -176,12 +176,15 @@ function AgentTickets() {
                                 <div className="ticket-item-header">
                                     <div>
                                         <span className="ticket-number">
-                                            TICKET {ticket.id}
+                                            TICKET {tickets.indexOf(ticket) + 1}
                                         </span>
 
                                         <h3>{ticket.title}</h3>
-
                                         <p>{ticket.categoryName}</p>
+
+                                        <p className="ticket-customer-name">
+                                            Customer: {ticket.customerName}
+                                        </p>
                                     </div>
 
                                     <span className={`ticket-status ${getStatusClass(ticket.status)}`}>

@@ -9,6 +9,7 @@ import UpdateTicketPriority from "./UpdateTicketPriority";
 import type { GetCategory } from "../../types/category";
 import { getCategories } from "../../services/categoryService";
 import TicketFilters from "./TicketFilters";
+import { useNavigate } from "react-router-dom";
 
 function AdminTickets() {
 
@@ -25,6 +26,8 @@ function AdminTickets() {
     const [statusFilter, setStatusFilter] = useState("");
     const [priorityFilter, setPriorityFilter] = useState("");
     const [categoryIdFilter, setCategoryIdFilter] = useState("");
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         const delay = setTimeout(() => {
@@ -198,6 +201,13 @@ function AdminTickets() {
                                             disabled={ticket.status === 3}
                                         >
                                             Update Priority
+                                        </button>
+
+                                        <button
+                                            className="view-chat-btn"
+                                            onClick={() => navigate(`/dashboard/tickets/${ticket.id}`)}
+                                        >
+                                            View Chat
                                         </button>
                                     </td>
                                 </tr>

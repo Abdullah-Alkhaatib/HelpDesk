@@ -1,0 +1,164 @@
+.ticket-chat {
+    margin-top: 24px;
+    background: rgba(15, 23, 42, .65);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.ticket-chat-header {
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.ticket-chat-header h3 {
+    color: var(--text);
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.ticket-chat-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ticket-chat-header span {
+    color: #a78bfa;
+    background: rgba(124, 58, 237, .15);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.ticket-chat-messages {
+    min-height: 280px;
+    max-height: 450px;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ticket-chat-placeholder {
+    color: var(--muted);
+    text-align: center;
+    margin: auto;
+    font-size: 14px;
+}
+
+.ticket-chat-message {
+    align-self: flex-start;
+    max-width: 75%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 12px 3px;
+    padding: 13px 16px;
+}
+
+.ticket-chat-message.own-message {
+    align-self: flex-end;
+    background: rgba(124, 58, 237, .18);
+    border-color: rgba(124, 58, 237, .3);
+    border-radius: 12px 12px 3px 12px;
+}
+
+.ticket-chat-message-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+}
+
+.ticket-chat-message-info strong {
+    color: #a78bfa;
+    font-size: 12px;
+}
+
+.ticket-chat-message-info span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.ticket-chat-message>p {
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.ticket-chat-form {
+    display: flex;
+    gap: 12px;
+    padding: 18px 24px;
+    border-top: 1px solid var(--border);
+}
+
+.ticket-chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+}
+
+.ticket-chat-form input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--ring);
+}
+
+.ticket-chat-form input::placeholder {
+    color: var(--muted);
+}
+
+.ticket-chat-form button {
+    padding: 0 22px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.ticket-chat-form button:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+.ticket-chat-form button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    .ticket-chat-header,
+    .ticket-chat-form {
+        padding: 16px;
+    }
+
+    .ticket-chat-messages {
+        padding: 16px;
+    }
+
+    .ticket-chat-message {
+        max-width: 90%;
+    }
+
+    .ticket-chat-form {
+        gap: 8px;
+    }
+
+    .ticket-chat-form button {
+        padding: 0 14px;
+    }
+}
