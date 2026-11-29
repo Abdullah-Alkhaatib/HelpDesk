@@ -76,7 +76,13 @@ function Users() {
                                         </span>
                                     </td>
 
-                                    <td>{new Date(user.createdAt).toLocaleDateString()}</td>
+                                    <td>
+                                        {new Date(user.createdAt).toLocaleDateString("en-GB", {
+                                            day: "numeric",
+                                            month: "short",
+                                            year: "numeric"
+                                        })}
+                                    </td>
 
                                     <td>
                                         {user.role !== "Admin" ? (
@@ -110,7 +116,10 @@ function Users() {
                 <UpdateUser
                     user={selectedUser}
                     onClose={() => setSelectedUser(null)}
-                    onUpdated={fetchUsers}
+                    onUpdated={() => {
+                        setSelectedUser(null);
+                        fetchUsers();
+                    }}
                 />
             )}
 
@@ -118,7 +127,10 @@ function Users() {
                 <ToggleUserStatus
                     user={selectedStatusUser}
                     onClose={() => setSelectedStatusUser(null)}
-                    onUpdated={fetchUsers}
+                    onUpdated={() => {
+                        setSelectedStatusUser(null);
+                        fetchUsers();
+                    }}
                 />
             )}
 

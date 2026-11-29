@@ -17,14 +17,16 @@ function UpdateTicketPriority({ ticketId, currentPriority, onClose, onUpdated }:
     const [saving, setSaving] = useState(false);
 
     const handleUpdate = async () => {
+        if (saving) return;
+        
         try {
             setSaving(true);
 
             await updateTicketPriority(ticketId, { priority });
 
             toast.success("Ticket priority updated successfully.");
-            onUpdated();
             onClose();
+            onUpdated();
         }
         catch (error) {
             console.error("Failed to update ticket priority:", error);

@@ -40,15 +40,24 @@ function UpdateUser({ user, onClose, onUpdated }: Props) {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
+        if(!formData.fullName.trim()) {
+            toast.error("Full name is required.");
+            return;
+        }
+
+        if(!formData.email.trim()) {
+            toast.error("Email is required.");
+            return;
+        }
+
         try {
             setLoading(true);
 
             await updateUser(user.id, formData);
 
             toast.success("User updated successfully.");
-
-            onUpdated();
             onClose();
+            onUpdated();
         }
         catch (error) {
             console.error("Failed to update user:", error);

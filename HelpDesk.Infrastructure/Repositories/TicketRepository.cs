@@ -147,5 +147,16 @@ namespace HelpDesk.Infrastructure.Repositories
                 .Take(5)
                 .ToListAsync();
         }
+
+        public async Task<List<Ticket>> GetRecentTicketsByAdmin()
+        {
+            return await _context.Tickets
+                .Include(t => t.Customer)
+                .Include(t => t.Category)
+                .Include(t => t.AssignedAgent)
+                .OrderByDescending(t => t.Id)
+                .Take(5)
+                .ToListAsync();
+        }
     }
 }

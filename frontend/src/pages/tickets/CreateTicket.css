@@ -27,7 +27,7 @@
 }
 
 /* Form Groups */
-.create-ticket-page form > div {
+.create-ticket-page form>div {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -116,6 +116,11 @@
 
 .create-ticket-page button:active {
     transform: translateY(0);
+}
+
+.create-ticket-page button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
 }
 
 .create-ticket-page button:disabled {

@@ -15,6 +15,8 @@ function ToggleUserStatus({ user, onClose, onUpdated }: Props) {
     const [loading, setLoading] = useState(false);
 
     const handleConfirm = async () => {
+        if (loading) return;
+        
         try {
             setLoading(true);
 
@@ -28,8 +30,8 @@ function ToggleUserStatus({ user, onClose, onUpdated }: Props) {
                     : "User activated successfully."
             );
 
-            onUpdated();
             onClose();
+            onUpdated();
         }
         catch (error) {
             console.error("Failed to update user status:", error);

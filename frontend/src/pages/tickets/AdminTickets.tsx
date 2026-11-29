@@ -148,7 +148,7 @@ function AdminTickets() {
                         <article className="admin-ticket-card" key={ticket.id}>
                             <div className="admin-ticket-card-header">
                                 <div className="admin-ticket-heading">
-                                    <span className="admin-ticket-id">Ticket #{ticket.id}</span>
+                                    <span className="admin-ticket-id">Ticket {ticket.id}</span>
                                     <h3>{ticket.title}</h3>
                                 </div>
                                 <div className="admin-ticket-badges">
@@ -176,7 +176,13 @@ function AdminTickets() {
                                 </div>
                                 <div>
                                     <dt>Created At</dt>
-                                    <dd>{new Date(ticket.createdAt).toLocaleDateString()}</dd>
+                                    <dd>
+                                        {new Date(ticket.createdAt).toLocaleDateString("en-GB", {
+                                            day: "numeric",
+                                            month: "short",
+                                            year: "numeric"
+                                        })}
+                                    </dd>
                                 </div>
                             </dl>
 

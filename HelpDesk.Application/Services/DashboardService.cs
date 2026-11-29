@@ -56,6 +56,7 @@ namespace HelpDesk.Application.Services
         {
             var tickets = role switch
             {
+                "Admin" => await _ticketRepository.GetRecentTicketsByAdmin(),
                 "Customer" => await _ticketRepository.GetRecentTicketsByCustomerId(userId),
                 "Agent" => await _ticketRepository.GetRecentTicketsByAgentId(userId),
                 _ => throw new UnauthorizedAccessException("Invalid role.")

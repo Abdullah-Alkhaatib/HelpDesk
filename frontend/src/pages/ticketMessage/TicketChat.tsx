@@ -18,10 +18,10 @@ function TicketChat({ ticketId }: TicketChatProps) {
 
     const connectionRef = useRef<HubConnection | null>(null);
 
+    const messagedEndRef = useRef<HTMLDivElement | null>(null);
+
     const startChat = async (isCancelled: () => boolean) => {
         try {
-            setLoading(true);
-
             const connection = new HubConnectionBuilder()
                 .withUrl("https://localhost:7130/ticketChat", {
                     accessTokenFactory: () => getToken() || ""
@@ -35,7 +35,6 @@ function TicketChat({ ticketId }: TicketChatProps) {
             connection.onreconnected(async () => {
                 try {
                     await connection.invoke("JoinTicket", ticketId);
-                    console.log("Reconnected to ticket chat.");
                 } catch (error) {
                     console.error("Failed to rejoin ticket chat:", error);
                     toast.error("Failed to reconnect to chat.");
@@ -61,7 +60,14 @@ function TicketChat({ ticketId }: TicketChatProps) {
 
             // Load previous messages
             const data = await getTicketMessages(ticketId);
-            setMessages(data);
+            if (isCancelled()) return;
+            setMessages(prev => {
+                const allMessages = [...data, ...prev];
+
+                return allMessages.filter((msg, index, self) =>
+                    index === self.findIndex(m => m.id === msg.id)
+                );
+            });
 
         } catch (error) {
             if (!isCancelled()) {
@@ -77,6 +83,10 @@ function TicketChat({ ticketId }: TicketChatProps) {
 
     useEffect(() => {
         let isCancelled = false;
+
+        setMessages([]);
+        setMessage("");
+        setLoading(true);
 
         startChat(() => isCancelled);
 
@@ -123,6 +133,12 @@ function TicketChat({ ticketId }: TicketChatProps) {
         }
     };
 
+    useEffect(() => {
+        if (!loading) {
+            messagedEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        }
+    }, [loading, messages]);
+
     return (
         <div className="ticket-chat">
             <div className="ticket-chat-header">
@@ -162,6 +178,8 @@ function TicketChat({ ticketId }: TicketChatProps) {
                     })
                 )}
             </div>
+
+            <div ref={messagedEndRef} />
 
             {getRole() !== "Admin" && (
                 <form className="ticket-chat-form" onSubmit={handleSendMessage}>

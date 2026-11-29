@@ -197,6 +197,12 @@
     border-color: transparent;
 }
 
+.ticket-update-status-btn:focus-visible,
+.pagination button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
 .ticket-update-status-btn:disabled {
     opacity: .4;
     cursor: not-allowed;
@@ -206,30 +212,6 @@
     color: var(--muted);
     font-size: 13px;
     margin-top: 6px;
-}
-
-/* Responsive */
-@media (max-width: 600px) {
-    .agent-tickets-page {
-        padding: 0 0 20px;
-    }
-
-    .agent-tickets-header h2 {
-        font-size: 20px;
-    }
-
-    .agent-tickets-content .ticket-item {
-        padding: 18px 16px;
-    }
-
-    .agent-tickets-content .ticket-item-header {
-        flex-direction: column;
-    }
-
-    .agent-tickets-content .ticket-item-footer {
-        align-items: flex-start;
-        flex-direction: column;
-    }
 }
 
 /* Pagination */
@@ -269,4 +251,46 @@
     color: var(--muted);
     font-size: 13px;
     font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .agent-tickets-page {
+        padding: 0 0 20px;
+    }
+
+    .agent-tickets-header h2 {
+        font-size: 20px;
+    }
+
+    .agent-tickets-content .ticket-item {
+        padding: 18px 16px;
+    }
+
+    .agent-tickets-content .ticket-item-header {
+        flex-direction: column;
+    }
+
+    .agent-tickets-content .ticket-item-header>div {
+        min-width: 0;
+    }
+
+    .agent-tickets-content .ticket-item-header h3,
+    .agent-tickets-content .ticket-item-header p {
+        overflow-wrap: anywhere;
+    }
+
+    .agent-tickets-content .ticket-item-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pagination {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .pagination button {
+        padding: 8px 12px;
+    }
 }

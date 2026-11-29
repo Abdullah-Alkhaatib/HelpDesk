@@ -24,7 +24,13 @@ function TicketDetails() {
         try {
             setLoading(true);
 
-            const data = await getTicketById(Number(id));
+            const ticketId = Number(id);
+            if (!Number.isInteger(ticketId) || ticketId <= 0) {
+                setTicket(null);
+                return;
+            }
+
+            const data = await getTicketById(ticketId);
             setTicket(data);
 
         } catch (error) {
@@ -116,7 +122,10 @@ function TicketDetails() {
 
                 <div className="ticket-info-item">
                     <span>Created At</span>
-                    <strong>{new Date(ticket.createdAt).toLocaleString()}</strong>
+                    <strong>{new Date(ticket.createdAt).toLocaleString("en-GB", {
+                        dateStyle: "medium",
+                        timeStyle: "short"
+                    })}</strong>
                 </div>
 
             </div>

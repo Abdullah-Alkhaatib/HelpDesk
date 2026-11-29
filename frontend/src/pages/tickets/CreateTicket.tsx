@@ -28,6 +28,7 @@ function CreateTicket() {
             const data = await getCategories();
             setCategories(data);
         } catch (error) {
+            toast.error("Failed to load categories.");
             console.error("Failed to fetch categories:", error);
         } finally {
             setLoading(false);
@@ -49,6 +50,21 @@ function CreateTicket() {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
+        if (formData.categoryId === 0) {
+            toast.error("Please select a category.");
+            return;
+        }
+
+        if (!formData.title.trim()) {
+            toast.error("Please enter a title.");
+            return;
+        }
+
+        if (!formData.description.trim()) {
+            toast.error("Please enter a description.");
+            return;
+        }
 
         if (formData.categoryId === 0) {
             toast.error("Please select a category.");

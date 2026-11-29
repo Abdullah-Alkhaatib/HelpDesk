@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { getMyTickets } from "../../services/ticketService";
 import type { GetTicket } from "../../types/ticket";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 function MyTickets() {
 
@@ -27,6 +28,7 @@ function MyTickets() {
             setTickets(data.tickets);
 
         } catch (error) {
+            toast.error("Failed to load tickets.");
             console.error("Failed to fetch tickets:", error);
         } finally {
             setLoading(false);
@@ -131,7 +133,11 @@ function MyTickets() {
                                     </div>
 
                                     <span className="ticket-date">
-                                        {new Date(ticket.createdAt).toLocaleDateString()}
+                                        {new Date(ticket.createdAt).toLocaleDateString("en-GB", {
+                                            day: "numeric",
+                                            month: "short",
+                                            year: "numeric"
+                                        })}
                                     </span>
 
                                 </div>

@@ -16,6 +16,7 @@ import AdminTickets from "./pages/tickets/AdminTickets";
 import Agents from "./pages/agents/Agents";
 import TicketDetails from "./pages/tickets/TicketDetails";
 import NotFound from "./pages/NotFound";
+import RoleRoute from "./components/common/RoleRoute";
 
 function App() {
   return (
@@ -42,18 +43,37 @@ function App() {
             <Route path="/login" element={<Login />} />
           </Route>
 
-          {/* Dashboard Routes - protected */}
+          {/* Protected Routes */}
           <Route element={<PrivateRoute />}>
             <Route element={<DashboardLayout />}>
+
+              {/* All Roles */}
               <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/categories" element={<Categories />} />
-              <Route path="/create-ticket" element={<CreateTicket />} />
-              <Route path="/my-tickets" element={<MyTickets />} />
-              <Route path="/agent-tickets" element={<AgentTickets />} />
-              <Route path="/users" element={<Users />} />
-              <Route path="/agents" element={<Agents />} />
-              <Route path="/tickets" element={<AdminTickets />} />
-              <Route path="/tickets/:id" element={<TicketDetails />} />
+
+              {/* Admin Only */}
+              <Route element={<RoleRoute allowedRoles={["Admin"]} />}>
+                <Route path="/users" element={<Users />} />
+                <Route path="/agents" element={<Agents />} />
+                <Route path="/categories" element={<Categories />} />
+                <Route path="/tickets" element={<AdminTickets />} />
+              </Route>
+
+              {/* Customer Only */}
+              <Route element={<RoleRoute allowedRoles={["Customer"]} />}>
+                <Route path="/create-ticket" element={<CreateTicket />} />
+                <Route path="/my-tickets" element={<MyTickets />} />
+              </Route>
+
+              {/* Agent Only */}
+              <Route element={<RoleRoute allowedRoles={["Agent"]} />}>
+                <Route path="/agent-tickets" element={<AgentTickets />} />
+              </Route>
+
+              {/* Admin, Agent, Customer */}
+              <Route element={<RoleRoute allowedRoles={["Admin", "Agent", "Customer"]} />}>
+                <Route path="/tickets/:id" element={<TicketDetails />} />
+              </Route>
+
             </Route>
           </Route>
 

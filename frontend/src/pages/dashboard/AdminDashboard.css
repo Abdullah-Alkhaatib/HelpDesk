@@ -91,7 +91,7 @@
     color: #fb923c;
 }
 
-.dashboard-stat-card > div:last-child {
+.dashboard-stat-card>div:last-child {
     min-width: 0;
 }
 
@@ -121,5 +121,9 @@
 
     .dashboard-stats-grid {
         grid-template-columns: 1fr;
+    }
+
+    .dashboard-stat-card h3 {
+        font-size: 25px;
     }
 }

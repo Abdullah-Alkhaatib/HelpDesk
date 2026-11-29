@@ -1,4 +1,3 @@
-
 import "./AgentDashboard.css";
 import { useEffect, useState } from "react";
 import { getUserDashboardStats, getRecentTickets } from "../../services/dashboardService";
@@ -21,11 +20,13 @@ function AgentDashboard() {
         try {
             setLoading(true);
 
-            const data = await getUserDashboardStats();
-            setStats(data);
+            const [statsData, ticketsData] = await Promise.all([
+                getUserDashboardStats(),
+                getRecentTickets()
+            ]);
 
-            const tickets = await getRecentTickets();
-            setRecentTickets(tickets);
+            setStats(statsData);
+            setRecentTickets(ticketsData);
 
         } catch (error) {
             console.error("Failed to fetch agent dashboard:", error);
@@ -45,7 +46,7 @@ function AgentDashboard() {
 
             {loading ? (
                 <p>Loading dashboard...</p>
-            ) : stats && (
+            ) : stats ? (
                 <div className="agent-dashboard-stats">
 
                     <div className="agent-stat-card">
@@ -74,6 +75,8 @@ function AgentDashboard() {
                     </div>
 
                 </div>
+            ) : (
+                <p>Failed to load dashboard statistics.</p>
             )}
 
             {!loading && (

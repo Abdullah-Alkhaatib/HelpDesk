@@ -38,7 +38,7 @@ namespace HelpDesk.API.Controllers
         }
 
         [HttpGet("recent-tickets")]
-        [Authorize(Roles = "Agent,Customer")]
+        [Authorize(Roles = "Admin,Agent,Customer")]
         public async Task<IActionResult> GetRecentTickets()
         {
             var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);

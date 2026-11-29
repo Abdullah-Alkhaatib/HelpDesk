@@ -1,4 +1,3 @@
-
 import "./UpdateTicketStatus.css";
 import { useState } from "react";
 import { updateTicketStatus } from "../../services/ticketService";
@@ -23,8 +22,8 @@ function UpdateTicketStatus({ ticketId, currentStatus, onClose, onUpdated }: Pro
             await updateTicketStatus(ticketId, { status });
 
             toast.success("Ticket status updated successfully.");
-            onUpdated();
             onClose();
+            onUpdated();
         }
         catch (error) {
             console.error("Failed to update ticket status:", error);

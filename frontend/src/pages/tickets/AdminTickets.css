@@ -168,6 +168,12 @@
     margin-top: 14px;
 }
 
+.admin-ticket-actions button:focus-visible,
+.pagination button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
 /* Action buttons */
 .assign-ticket-btn {
     padding: 7px 12px;
@@ -322,5 +328,17 @@
 
     .admin-ticket-actions button {
         flex: 1 1 calc(50% - 8px);
+        min-height: 38px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagination {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .pagination button {
+        padding: 8px 12px;
     }
 }

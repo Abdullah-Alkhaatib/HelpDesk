@@ -1,4 +1,3 @@
-
 import "./AssignTicketAgent.css";
 import { useEffect, useState } from "react";
 import { getAllAgents } from "../../services/userService";
@@ -38,6 +37,8 @@ function AssignTicketAgent({ ticketId, onClose, onAssigned }: Props) {
     };
 
     const handleAssign = async () => {
+        if (saving) return;
+        
         if (selectedAgentId === 0) {
             toast.warning("Please select an agent.");
             return;
@@ -51,8 +52,8 @@ function AssignTicketAgent({ ticketId, onClose, onAssigned }: Props) {
             });
 
             toast.success("Agent assigned successfully.");
-            onAssigned();
             onClose();
+            onAssigned();
         }
         catch (error) {
             console.error("Failed to assign agent:", error);

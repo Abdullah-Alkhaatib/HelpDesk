@@ -74,7 +74,13 @@ function Agents() {
                                         </span>
                                     </td>
 
-                                    <td>{new Date(agent.createdAt).toLocaleDateString()}</td>
+                                    <td>
+                                        {new Date(agent.createdAt).toLocaleDateString("en-GB", {
+                                            day: "numeric",
+                                            month: "short",
+                                            year: "numeric"
+                                        })}
+                                    </td>
 
                                     <td>
                                         <button
@@ -102,7 +108,10 @@ function Agents() {
                 <UpdateUser
                     user={selectedAgent}
                     onClose={() => setSelectedAgent(null)}
-                    onUpdated={fetchAgents}
+                    onUpdated={() => {
+                        setSelectedAgent(null);
+                        fetchAgents();
+                    }}
                 />
             )}
 
@@ -110,7 +119,10 @@ function Agents() {
                 <ToggleUserStatus
                     user={selectedStatusAgent}
                     onClose={() => setSelectedStatusAgent(null)}
-                    onUpdated={fetchAgents}
+                    onUpdated={() => {
+                        setSelectedStatusAgent(null);
+                        fetchAgents();
+                    }}
                 />
             )}
 

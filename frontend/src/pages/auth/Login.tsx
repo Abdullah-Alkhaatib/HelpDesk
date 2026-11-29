@@ -1,9 +1,8 @@
-
+import "./Login.css";
 import { useState } from "react";
 import type React from "react";
 import { login } from "../../services/authService";
 import type { LoginDto } from "../../types/auth";
-import "./Login.css";
 import { setRole, setToken, setUserName } from "../../services/tokenService";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router-dom";
@@ -27,6 +26,11 @@ function Login() {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
+        if(!formData.email.trim() || !formData.password.trim()) {
+            toast.error("Please fill in all fields.");
+            return;
+        }
 
         setLoading(true);
 

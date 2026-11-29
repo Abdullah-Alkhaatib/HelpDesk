@@ -1,29 +1,37 @@
 import "./AdminDashboard.css";
 import { useEffect, useState } from "react";
-import { getDashboardStats } from "../../services/dashboardService";
+import { getDashboardStats, getRecentTickets } from "../../services/dashboardService";
 import type { DashboardStats } from "../../types/dashboard";
+import type { GetTicket } from "../../types/ticket";
 import { toast } from "react-toastify";
 import { Ticket, FolderOpen, Clock, CheckCircle, Lock, Users, Headset } from "lucide-react";
+import RecentTickets from "../../components/dashboard/RecentTickets";
 
 function AdminDashboard() {
 
     const [stats, setStats] = useState<DashboardStats | null>(null);
+    const [recentTickets, setRecentTickets] = useState<GetTicket[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetchStats();
+        fetchDashboardData();
     }, []);
 
-    const fetchStats = async () => {
+    const fetchDashboardData = async () => {
         try {
             setLoading(true);
 
-            const data = await getDashboardStats();
-            setStats(data);
+            const [statsData, ticketsData] = await Promise.all([
+                getDashboardStats(),
+                getRecentTickets()
+            ]);
+
+            setStats(statsData);
+            setRecentTickets(ticketsData);
         }
         catch (error) {
-            console.error("Failed to fetch dashboard stats:", error);
-            toast.error("Failed to load dashboard statistics.");
+            console.error("Failed to fetch dashboard data:", error);
+            toast.error("Failed to load dashboard data.");
         }
         finally {
             setLoading(false);
@@ -67,6 +75,13 @@ function AdminDashboard() {
                         </div>
                     ))}
                 </div>
+            )}
+
+            {!loading && (
+                <RecentTickets
+                    tickets={recentTickets}
+                    onTicketUpdated={fetchDashboardData}
+                />
             )}
 
         </div>

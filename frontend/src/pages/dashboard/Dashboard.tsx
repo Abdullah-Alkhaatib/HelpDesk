@@ -1,4 +1,5 @@
 import { getRole } from "../../services/tokenService";
+import AccessDenied from "../AccessDenied";
 import AdminDashboard from "./AdminDashboard";
 import AgentDashboard from "./AgentDashboard";
 import CustomerDashboard from "./CustomerDashboard";
@@ -17,7 +18,7 @@ function Dashboard() {
             return <CustomerDashboard />;
 
         default:
-            return <div>Unauthorized</div>;
+            return <AccessDenied />;
     }
 }
 

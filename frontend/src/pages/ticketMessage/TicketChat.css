@@ -58,6 +58,8 @@
     border: 1px solid var(--border);
     border-radius: 12px 12px 12px 3px;
     padding: 13px 16px;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .ticket-chat-message.own-message {
@@ -139,6 +141,11 @@
     cursor: not-allowed;
 }
 
+.ticket-chat-form button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
 
     .ticket-chat-header,
@@ -151,7 +158,7 @@
     }
 
     .ticket-chat-message {
-        max-width: 90%;
+        max-width: 95%;
     }
 
     .ticket-chat-form {
@@ -160,5 +167,10 @@
 
     .ticket-chat-form button {
         padding: 0 14px;
+    }
+
+    .ticket-chat-form input,
+    .ticket-chat-form button {
+        min-height: 44px;
     }
 }

@@ -20,15 +20,17 @@ function CustomerDashboard() {
         try {
             setLoading(true);
 
-            const data = await getUserDashboardStats();
-            setStats(data);
+            const [statsData, recentTicketsData] = await Promise.all([
+                getUserDashboardStats(),
+                getRecentTickets()
+            ]);
 
-            const recentTicketsData = await getRecentTickets();
+            setStats(statsData);
             setRecentTickets(recentTicketsData);
 
         } catch (error) {
-            console.error("Failed to fetch dashboard stats:", error);
-            toast.error("Failed to load dashboard statistics.");
+            console.error("Failed to fetch dashboard data:", error);
+            toast.error("Failed to load dashboard data.");
         } finally {
             setLoading(false);
         }
@@ -44,7 +46,7 @@ function CustomerDashboard() {
 
             {loading ? (
                 <p>Loading dashboard...</p>
-            ) : stats && (
+            ) : stats ? (
                 <div className="customer-dashboard-stats">
 
                     <div className="customer-stat-card">
@@ -73,6 +75,8 @@ function CustomerDashboard() {
                     </div>
 
                 </div>
+            ) : (
+                <p>Failed to load dashboard statistics.</p>
             )}
 
             {!loading && (

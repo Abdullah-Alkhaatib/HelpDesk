@@ -203,7 +203,11 @@ function AgentTickets() {
                                     </div>
 
                                     <span className="ticket-date">
-                                        {new Date(ticket.createdAt).toLocaleDateString()}
+                                        {new Date(ticket.createdAt).toLocaleDateString("en-GB", {
+                                            day: "numeric",
+                                            month: "short",
+                                            year: "numeric"
+                                        })}
                                     </span>
 
                                 </div>
@@ -255,6 +259,7 @@ function AgentTickets() {
                     currentStatus={selectedStatusTicket.status}
                     onClose={() => setSelectedStatusTicket(null)}
                     onUpdated={() => {
+                        setSelectedStatusTicket(null);
                         fetchTickets();
                     }}
                 />

@@ -57,6 +57,7 @@
 
 .agents-table td {
     color: var(--text);
+    white-space: nowrap;
 }
 
 .agents-table tbody tr {

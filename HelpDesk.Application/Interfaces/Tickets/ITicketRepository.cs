@@ -24,5 +24,7 @@ namespace HelpDesk.Application.Interfaces.Tickets
         Task<List<Ticket>> GetRecentTicketsByCustomerId(int customerId);
 
         Task<List<Ticket>> GetRecentTicketsByAgentId(int agentId);
+
+        Task<List<Ticket>> GetRecentTicketsByAdmin();
     }
 }

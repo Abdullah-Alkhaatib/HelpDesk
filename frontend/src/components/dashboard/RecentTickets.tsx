@@ -12,6 +12,8 @@ interface RecentTicketsProps {
 
 function RecentTickets({ tickets, onTicketUpdated }: RecentTicketsProps) {
 
+    const role = getRole();
+
     const navigate = useNavigate();
 
     const [selectedTicket, setSelectedTicket] = useState<GetTicket | null>(null);
@@ -26,7 +28,12 @@ function RecentTickets({ tickets, onTicketUpdated }: RecentTicketsProps) {
 
             {tickets.length === 0 ? (
                 <p className="no-tickets">
-                    You haven't created any tickets yet.
+                    {role === "Agent"
+                        ? "You don't have any assigned tickets yet."
+                        : role === "Admin"
+                            ? "No tickets have been created yet."
+                            : "You haven't created any tickets yet."
+                    }
                 </p>
             ) : (
                 <div className="recent-tickets-list">
@@ -37,12 +44,12 @@ function RecentTickets({ tickets, onTicketUpdated }: RecentTicketsProps) {
                             onClick={() => navigate(`/tickets/${ticket.id}`)}
                         >
                             <div>
-                                <span>{ticket.id}</span>
+                                <span>Ticket {ticket.id}</span>
                                 <h4>{ticket.title}</h4>
                                 <p>{ticket.categoryName}</p>
                             </div>
 
-                            {getRole() === "Agent" && (
+                            {role === "Agent" && (
                                 <button
                                     className="recent-ticket-status-btn"
                                     disabled={ticket.status === 3}

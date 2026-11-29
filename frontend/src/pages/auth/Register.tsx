@@ -26,10 +26,21 @@ function Register() {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
+        const trimmedData = {
+            fullName: formData.fullName.trim(),
+            email: formData.email.trim(),
+            password: formData.password
+        };
+
+        if (!trimmedData.fullName || !trimmedData.email || !trimmedData.password) {
+            toast.error("Please fill in all fields.");
+            return;
+        }
+
         setLoading(true);
 
         try {
-            const response = await register(formData);
+            const response = await register(trimmedData);
             toast.success(response.message);
 
             setFormData({
