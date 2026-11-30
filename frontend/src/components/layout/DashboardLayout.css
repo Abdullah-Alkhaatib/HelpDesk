@@ -15,3 +15,22 @@
     flex: 1;
     padding: 28px;
 }
+
+/* Mobile drawer layout */
+@media (max-width: 1023px) {
+    .dashboard-layout {
+        display: block;
+    }
+
+    .dashboard-main {
+        padding: 16px;
+    }
+
+    .layout-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(4px);
+        z-index: 1050;
+    }
+}

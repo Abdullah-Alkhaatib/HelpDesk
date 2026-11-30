@@ -94,7 +94,24 @@
 }
 
 @media (max-width: 480px) {
+    .toggle-user-overlay {
+        padding: 16px;
+    }
+
+    .toggle-user-modal {
+        padding: 20px;
+    }
+
+    .toggle-user-modal h2 {
+        font-size: 19px;
+    }
+
+    .toggle-user-actions {
+        flex-direction: column-reverse;
+    }
+
     .toggle-user-actions button {
-        min-height: 42px;
+        width: 100%;
+        min-height: 44px;
     }
 }

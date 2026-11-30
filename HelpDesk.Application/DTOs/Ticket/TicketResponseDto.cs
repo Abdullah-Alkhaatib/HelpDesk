@@ -9,6 +9,7 @@ namespace HelpDesk.Application.DTOs.Ticket
         public string Description { get; set; } = string.Empty;
         public int CustomerId { get; set; }
         public string CustomerName { get; set; } = string.Empty;
+        public string CustomerEmail { get; set; } = string.Empty;
         public int? AssignedAgentId { get; set; }
         public string? AssignedAgentName { get; set; }
         public int CategoryId { get; set; }

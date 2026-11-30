@@ -44,9 +44,12 @@ function RecentTickets({ tickets, onTicketUpdated }: RecentTicketsProps) {
                             onClick={() => navigate(`/tickets/${ticket.id}`)}
                         >
                             <div>
-                                <span>Ticket {ticket.id}</span>
+                                <span>Ticket {tickets.indexOf(ticket) + 1}</span>
                                 <h4>{ticket.title}</h4>
                                 <p>{ticket.categoryName}</p>
+                                <p className="ticket-customer-name">
+                                    Customer: {ticket.customerName}
+                                </p>
                             </div>
 
                             {role === "Agent" && (

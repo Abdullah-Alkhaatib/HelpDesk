@@ -47,3 +47,17 @@
 .access-denied-content button:hover {
     opacity: 0.85;
 }
+
+@media (max-width: 480px) {
+    .access-denied-code {
+        font-size: 70px;
+    }
+
+    .access-denied-content h1 {
+        font-size: 26px;
+    }
+
+    .access-denied-content p {
+        font-size: 14px;
+    }
+}

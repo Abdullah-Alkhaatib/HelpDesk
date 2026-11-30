@@ -11,6 +11,7 @@ export interface GetTicket {
     description: string;
     customerId: number;
     customerName: string;
+    customerEmail: string;
     assignedAgentId: number | null;
     assignedAgentName: string | null;
     categoryId: number;

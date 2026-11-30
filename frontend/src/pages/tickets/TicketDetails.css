@@ -81,6 +81,12 @@
     font-weight: 600;
 }
 
+.ticket-customer-email {
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
 /* Loading / Error */
 .ticket-details-message {
     padding: 55px 20px;

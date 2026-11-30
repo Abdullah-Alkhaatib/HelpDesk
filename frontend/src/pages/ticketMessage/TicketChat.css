@@ -161,6 +161,31 @@
         max-width: 95%;
     }
 
+    .ticket-chat-header h3 {
+        font-size: 16px;
+    }
+
+    .ticket-chat-header p {
+        font-size: 12px;
+    }
+
+    .ticket-chat-header span {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+
+    .ticket-chat-message-info strong {
+        font-size: 11px;
+    }
+
+    .ticket-chat-message-info span {
+        font-size: 9.5px;
+    }
+
+    .ticket-chat-message>p {
+        font-size: 12.5px;
+    }
+
     .ticket-chat-form {
         gap: 8px;
     }

@@ -154,7 +154,24 @@
 }
 
 @media (max-width: 480px) {
+    .update-user-overlay {
+        padding: 16px;
+    }
+
+    .update-user-modal {
+        padding: 20px;
+    }
+
+    .update-user-header h2 {
+        font-size: 19px;
+    }
+
+    .update-user-actions {
+        flex-direction: column-reverse;
+    }
+
     .update-user-actions button {
-        min-height: 42px;
+        width: 100%;
+        min-height: 44px;
     }
 }

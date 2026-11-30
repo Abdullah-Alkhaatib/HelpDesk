@@ -1,4 +1,3 @@
-
 import "./AgentTickets.css";
 import { useEffect, useState } from "react";
 import { getMyTickets } from "../../services/ticketService";
@@ -182,9 +181,15 @@ function AgentTickets() {
                                         <h3>{ticket.title}</h3>
                                         <p>{ticket.categoryName}</p>
 
-                                        <p className="ticket-customer-name">
-                                            Customer: {ticket.customerName}
-                                        </p>
+                                        <div className="ticket-customer-info">
+                                            <p className="ticket-customer-name">
+                                                Customer: {ticket.customerName}
+                                            </p>
+
+                                            <span className="ticket-customer-email">
+                                                {ticket.customerEmail}
+                                            </span>
+                                        </div>
                                     </div>
 
                                     <span className={`ticket-status ${getStatusClass(ticket.status)}`}>

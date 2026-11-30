@@ -113,6 +113,9 @@ function TicketDetails() {
                 <div className="ticket-info-item">
                     <span>Customer</span>
                     <strong>{ticket.customerName}</strong>
+                    <small className="ticket-customer-email">
+                        {ticket.customerEmail}
+                    </small>
                 </div>
 
                 <div className="ticket-info-item">

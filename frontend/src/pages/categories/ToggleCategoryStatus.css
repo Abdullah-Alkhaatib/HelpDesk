@@ -121,3 +121,27 @@
     opacity: .5;
     cursor: not-allowed;
 }
+
+@media (max-width: 480px) {
+    .status-modal-overlay {
+        padding: 16px;
+    }
+
+    .status-modal {
+        padding: 24px 20px;
+    }
+
+    .status-modal h2 {
+        font-size: 18px;
+    }
+
+    .status-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .status-cancel-btn,
+    .status-confirm-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+}

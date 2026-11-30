@@ -2,8 +2,13 @@ import "./Navbar.css";
 import { useNavigate, useLocation } from "react-router-dom";
 import { getRole, removeToken, getUserName } from "../../services/tokenService";
 import { toast } from "react-toastify";
+import { Menu } from "lucide-react";
 
-function Navbar() {
+interface NavbarProps {
+    toggleSidebar: () => void;
+}
+
+function Navbar({ toggleSidebar }: NavbarProps) {
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -35,6 +40,9 @@ function Navbar() {
 
     return (
         <header className="navbar">
+            <button type="button" className="mobile-menu-btn" onClick={toggleSidebar} aria-label="Toggle menu">
+                <Menu size={22} strokeWidth={2} />
+            </button>
 
             <h2>{pageTitle}</h2>
 

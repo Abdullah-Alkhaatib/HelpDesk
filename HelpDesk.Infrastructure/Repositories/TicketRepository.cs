@@ -154,7 +154,7 @@ namespace HelpDesk.Infrastructure.Repositories
                 .Include(t => t.Customer)
                 .Include(t => t.Category)
                 .Include(t => t.AssignedAgent)
-                .OrderByDescending(t => t.Id)
+                //.OrderByDescending(t => t.Id)
                 .Take(5)
                 .ToListAsync();
         }
