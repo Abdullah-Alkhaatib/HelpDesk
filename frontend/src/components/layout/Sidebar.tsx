@@ -1,7 +1,7 @@
 import "./Sidebar.css";
 import { getRole } from "../../services/tokenService";
 import { NavLink } from "react-router-dom";
-import { X } from "lucide-react";
+import { X, LayoutDashboard, Users, Headset, Tags, Ticket, LifeBuoy, ShieldCheck } from "lucide-react";
 
 interface SidebarProps {
     isOpen: boolean;
@@ -9,8 +9,14 @@ interface SidebarProps {
 }
 
 function Sidebar({ isOpen, onClose }: SidebarProps) {
-    
     const role = getRole();
+
+    const navLink = (to: string, label: string, Icon: typeof LayoutDashboard, end = false) => (
+        <NavLink to={to} end={end} onClick={onClose}>
+            <Icon size={18} strokeWidth={1.9} />
+            <span>{label}</span>
+        </NavLink>
+    );
 
     return (
         <aside className={`sidebar ${isOpen ? "open" : ""}`}>
@@ -18,36 +24,48 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
                 <X size={20} strokeWidth={2} />
             </button>
 
-            <NavLink to="/dashboard" className="sidebar-logo">
-                HelpDesk
+            <NavLink to="/dashboard" className="sidebar-logo" onClick={onClose}>
+                <span className="sidebar-brand-icon"><LifeBuoy size={21} strokeWidth={2.2} /></span>
+                <span className="sidebar-brand-copy"><strong>HelpDesk</strong><small>SUPPORT CENTER</small></span>
             </NavLink>
 
+            <div className="sidebar-section-label">WORKSPACE</div>
             <nav>
                 {role === "Admin" && (
                     <>
-                        <NavLink to="/dashboard" end>Dashboard</NavLink>
-                        <NavLink to="/users">Users</NavLink>
-                        <NavLink to="/agents">Agents</NavLink>
-                        <NavLink to="/categories">Categories</NavLink>
-                        <NavLink to="/tickets">Tickets</NavLink>
+                        {navLink("/dashboard", "Dashboard", LayoutDashboard, true)}
+                        {navLink("/tickets", "Tickets", Ticket)}
+                        {navLink("/users", "Users", Users)}
+                        {navLink("/agents", "Agents", Headset)}
+                        {navLink("/categories", "Categories", Tags)}
                     </>
                 )}
 
                 {role === "Agent" && (
                     <>
-                        <NavLink to="/dashboard" end>Dashboard</NavLink>
-                        <NavLink to="/agent-tickets">My Tickets</NavLink>
+                        {navLink("/dashboard", "Dashboard", LayoutDashboard, true)}
+                        {navLink("/agent-tickets", "My Tickets", Ticket)}
                     </>
                 )}
 
                 {role === "Customer" && (
                     <>
-                        <NavLink to="/dashboard" end>Dashboard</NavLink>
-                        <NavLink to="/my-tickets">My Tickets</NavLink>
-                        <NavLink to="/create-ticket">Create Ticket</NavLink>
+                        {navLink("/dashboard", "Dashboard", LayoutDashboard, true)}
+                        {navLink("/my-tickets", "My Tickets", Ticket)}
+                        {navLink("/create-ticket", "Create Ticket", Tags)}
                     </>
                 )}
             </nav>
+
+            {role === "Admin" && (
+                <div className="sidebar-help-card">
+                    <span className="sidebar-help-icon"><ShieldCheck size={17} /></span>
+                    <strong>Admin workspace</strong>
+                    <p>Your support operations, all in one place.</p>
+                </div>
+            )}
+
+            <div className="sidebar-footer"><span className="sidebar-status-dot" />All systems operational</div>
         </aside>
     );
 }

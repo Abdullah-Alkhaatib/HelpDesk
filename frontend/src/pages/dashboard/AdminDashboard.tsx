@@ -4,11 +4,10 @@ import { getDashboardStats, getRecentTickets } from "../../services/dashboardSer
 import type { DashboardStats } from "../../types/dashboard";
 import type { GetTicket } from "../../types/ticket";
 import { toast } from "react-toastify";
-import { Ticket, FolderOpen, Clock, CheckCircle, Lock, Users, Headset } from "lucide-react";
+import { Ticket, FolderOpen, Clock, CheckCircle, Lock, Users, Headset, RefreshCw } from "lucide-react";
 import RecentTickets from "../../components/dashboard/RecentTickets";
 
 function AdminDashboard() {
-
     const [stats, setStats] = useState<DashboardStats | null>(null);
     const [recentTickets, setRecentTickets] = useState<GetTicket[]>([]);
     const [loading, setLoading] = useState(true);
@@ -39,43 +38,76 @@ function AdminDashboard() {
     };
 
     const dashboardCards = [
-        { title: "Total Tickets", value: stats?.totalTickets, className: "total-tickets", icon: Ticket },
-        { title: "Open Tickets", value: stats?.openTickets, className: "open-tickets", icon: FolderOpen },
-        { title: "In Progress", value: stats?.inProgressTickets, className: "in-progress-tickets", icon: Clock },
-        { title: "Resolved Tickets", value: stats?.resolvedTickets, className: "resolved-tickets", icon: CheckCircle },
-        { title: "Closed Tickets", value: stats?.closedTickets, className: "closed-tickets", icon: Lock },
-        { title: "Total Customers", value: stats?.totalCustomers, className: "total-customers", icon: Users },
-        { title: "Total Agents", value: stats?.totalAgents, className: "total-agents", icon: Headset }
+        { title: "Total tickets", value: stats?.totalTickets, className: "total-tickets", icon: Ticket, description: "All support requests" },
+        { title: "Open tickets", value: stats?.openTickets, className: "open-tickets", icon: FolderOpen, description: "Waiting for an agent" },
+        { title: "In progress", value: stats?.inProgressTickets, className: "in-progress-tickets", icon: Clock, description: "Currently being handled" },
+        { title: "Resolved", value: stats?.resolvedTickets, className: "resolved-tickets", icon: CheckCircle, description: "Successfully resolved" },
+        { title: "Closed", value: stats?.closedTickets, className: "closed-tickets", icon: Lock, description: "Completed requests" },
+        { title: "Customers", value: stats?.totalCustomers, className: "total-customers", icon: Users, description: "Registered customers" },
+        { title: "Support agents", value: stats?.totalAgents, className: "total-agents", icon: Headset, description: "Your support team" }
     ];
 
     return (
         <div className="admin-dashboard-content">
-
             <div className="admin-dashboard-header">
-                <h2>Dashboard Overview</h2>
-                <p>Welcome to HelpDesk Admin Panel.</p>
+                <div>
+                    <span className="dashboard-eyebrow">YOUR WORKSPACE</span>
+                    <h1>Dashboard overview</h1>
+                    <p>Here’s what’s happening across your support team today.</p>
+                </div>
+                <button
+                    type="button"
+                    className="dashboard-refresh-btn"
+                    onClick={fetchDashboardData}
+                    disabled={loading}
+                >
+                    <RefreshCw size={16} className={loading ? "is-spinning" : ""} />
+                    <span>{loading ? "Refreshing" : "Refresh"}</span>
+                </button>
             </div>
 
-            {loading ? (
-                <p>Loading dashboard...</p>
-            ) : stats === null ? (
-                <p>Failed to load dashboard statistics.</p>
-            ) : (
-                <div className="dashboard-stats-grid">
-                    {dashboardCards.map(card => (
-                        <div className="dashboard-stat-card" key={card.className}>
-                            <div className={`dashboard-stat-icon ${card.className}`}>
-                                <card.icon size={24} />
-                            </div>
-
-                            <div>
-                                <p>{card.title}</p>
-                                <h3>{card.value}</h3>
-                            </div>
-                        </div>
-                    ))}
+            <section className="dashboard-overview" aria-labelledby="overview-title">
+                <div className="dashboard-section-heading">
+                    <div>
+                        <h2 id="overview-title">Support at a glance</h2>
+                        <p>Live overview of your help desk</p>
+                    </div>
+                    {!loading && stats && <span className="dashboard-live-indicator">Live data</span>}
                 </div>
-            )}
+
+                {loading ? (
+                    <div className="dashboard-stats-grid" aria-label="Loading statistics">
+                        {dashboardCards.map(card => (
+                            <div className="dashboard-stat-card dashboard-stat-skeleton" key={card.className}>
+                                <span className="skeleton-icon" />
+                                <span className="skeleton-copy"><i /><i /></span>
+                            </div>
+                        ))}
+                    </div>
+                ) : stats === null ? (
+                    <div className="dashboard-error-state">
+                        <p>We couldn’t load your dashboard statistics.</p>
+                        <button type="button" onClick={fetchDashboardData}>Try again</button>
+                    </div>
+                ) : (
+                    <div className="dashboard-stats-grid">
+                        {dashboardCards.map((card, index) => (
+                            <article className={`dashboard-stat-card ${index === 0 ? "dashboard-stat-featured" : ""}`} key={card.className}>
+                                <div className="dashboard-stat-card-top">
+                                    <div className={`dashboard-stat-icon ${card.className}`}>
+                                        <card.icon size={19} strokeWidth={2} />
+                                    </div>
+                                </div>
+                                <p className="dashboard-stat-title">{card.title}</p>
+                                <div className="dashboard-stat-value-row">
+                                    <h3>{card.value ?? 0}</h3>
+                                    <span className="dashboard-stat-description">{card.description}</span>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                )}
+            </section>
 
             {!loading && (
                 <RecentTickets
@@ -83,7 +115,6 @@ function AdminDashboard() {
                     onTicketUpdated={fetchDashboardData}
                 />
             )}
-
         </div>
     );
 }

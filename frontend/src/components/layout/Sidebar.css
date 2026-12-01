@@ -1,113 +1,139 @@
 .sidebar {
-    width: 252px;
-    min-height: 100vh;
-    background: rgba(10, 16, 32, 0.92);
-    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    width: 258px;
+    height: 100vh;
+    min-height: 620px;
+    background: #0d1424;
+    border-right: 1px solid rgba(255, 255, 255, .065);
     color: var(--text);
-    padding: 24px 14px;
+    padding: 24px 15px 15px;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    backdrop-filter: blur(12px);
 }
 
 .sidebar-logo {
-    text-decoration: none;
-    color: white;
-    cursor: pointer;
-    font-size: 24px;
-    font-weight: 800;
-    margin-bottom: 32px;
-    padding: 10px 14px;
-    letter-spacing: -0.5px;
-    background: linear-gradient(90deg, #fff, rgba(124, 58, 237, .85));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.sidebar nav a {
-    text-decoration: none;
-    color: var(--muted);
-    padding: 11px 14px;
-    border-radius: 10px;
-    transition: background .18s ease, color .18s ease;
-    font-size: 14px;
-    font-weight: 500;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
+    margin: 0 0 38px;
+    padding: 4px 8px;
+    color: inherit;
+    text-decoration: none;
 }
 
-.sidebar nav a:hover {
-    background: rgba(255, 255, 255, .06);
-    color: var(--text);
+.sidebar-brand-icon {
+    width: 39px;
+    height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ddd6fe;
+    background: linear-gradient(145deg, #8b5cf6, #6d45d6);
+    border: 1px solid rgba(221, 214, 254, .22);
+    border-radius: 12px;
+    box-shadow: 0 5px 16px rgba(124, 58, 237, .22);
 }
+
+.sidebar-brand-copy { display: flex; flex-direction: column; gap: 3px; }
+.sidebar-brand-copy strong { color: #f7f7fb; font-size: 16px; font-weight: 750; letter-spacing: -.45px; }
+.sidebar-brand-copy small { color: #79849a; font-size: 8px; font-weight: 750; letter-spacing: 1.25px; }
+
+.sidebar-section-label {
+    margin: 0 11px 11px;
+    color: #69758b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.35px;
+}
+
+.sidebar nav { display: flex; flex-direction: column; gap: 5px; }
+
+.sidebar nav a {
+    position: relative;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    color: #9aa5b8;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+    font-size: 12.5px;
+    font-weight: 550;
+}
+
+.sidebar nav a svg { color: #77839a; transition: color .18s ease; }
+.sidebar nav a:hover { color: #f0eff8; background: rgba(255, 255, 255, .045); }
+.sidebar nav a:hover svg { color: #c4b5fd; }
 
 .sidebar nav a.active {
-    background: linear-gradient(135deg, var(--primary), rgba(124, 58, 237, .55));
-    color: #fff;
-    font-weight: 700;
-    box-shadow: 0 4px 14px rgba(124, 58, 237, .25);
+    color: #eee9ff;
+    background: linear-gradient(100deg, rgba(124, 58, 237, .21), rgba(124, 58, 237, .09));
+    border-color: rgba(167, 139, 250, .12);
+    font-weight: 650;
 }
 
-/* Close button – mobile drawer only */
+.sidebar nav a.active svg { color: #c4b5fd; }
+.sidebar nav a.active::before { position: absolute; left: -1px; width: 2px; height: 20px; content: ""; background: #a78bfa; border-radius: 0 3px 3px 0; }
+
+.sidebar-help-card {
+    margin: auto 3px 16px;
+    padding: 15px 14px;
+    background: linear-gradient(145deg, rgba(124, 58, 237, .12), rgba(255, 255, 255, .025));
+    border: 1px solid rgba(167, 139, 250, .13);
+    border-radius: 13px;
+}
+
+.sidebar-help-icon { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 11px; color: #c4b5fd; background: rgba(124, 58, 237, .18); border-radius: 9px; }
+.sidebar-help-card strong { display: block; color: #e7e5f1; font-size: 11px; font-weight: 650; }
+.sidebar-help-card p { margin-top: 6px; color: #8893a7; font-size: 10px; line-height: 1.6; }
+
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 8px 4px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+    color: #8d99aa;
+    font-size: 10px;
+}
+
+.sidebar-status-dot { width: 7px; height: 7px; background: #34d399; border-radius: 50%; box-shadow: 0 0 0 3px rgba(52, 211, 153, .1); }
+
 .sidebar-close-btn {
     position: absolute;
-    top: 14px;
+    top: 20px;
     right: 14px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid var(--border2);
-    color: var(--text);
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 18px;
-    line-height: 1;
+    width: 36px;
+    height: 36px;
     display: none;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s ease;
-    z-index: 5;
     padding: 0;
+    color: var(--text);
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 5;
 }
 
-.sidebar-close-btn svg {
-    width: 20px;
-    height: 20px;
-    display: block;
-}
-
-.sidebar-close-btn:hover {
-    background: rgba(255, 255, 255, 0.16);
-}
-
-/* Mobile drawer */
 @media (max-width: 1023px) {
     .sidebar {
         position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: 252px;
+        inset: 0 auto 0 0;
+        width: 270px;
+        height: 100dvh;
+        min-height: 0;
         z-index: 1100;
         transform: translateX(-100%);
-        transition: transform 0.34s ease;
-        border-bottom: none;
+        transition: transform .3s cubic-bezier(.2, .75, .3, 1);
+        box-shadow: 20px 0 55px rgba(0, 0, 0, .25);
     }
-
-    .sidebar.open {
-        transform: translateX(0);
-    }
-
-    .sidebar-close-btn {
-        display: inline-flex;
-    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-close-btn { display: inline-flex; }
 }

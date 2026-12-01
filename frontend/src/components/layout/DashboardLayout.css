@@ -1,7 +1,9 @@
 .dashboard-layout {
     display: flex;
     min-height: 100vh;
-    background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+    background:
+        radial-gradient(ellipse at 78% 0%, rgba(59, 48, 108, .12), transparent 34%),
+        linear-gradient(135deg, #0b1220 0%, #101a2d 100%);
 }
 
 .dashboard-content {
@@ -12,25 +14,26 @@
 }
 
 .dashboard-main {
+    width: 100%;
     flex: 1;
-    padding: 28px;
+    padding: 31px 36px;
 }
 
-/* Mobile drawer layout */
+.layout-overlay { display: none; }
+
 @media (max-width: 1023px) {
-    .dashboard-layout {
-        display: block;
-    }
-
-    .dashboard-main {
-        padding: 16px;
-    }
-
+    .dashboard-layout { display: block; }
+    .dashboard-main { padding: 25px 22px; }
     .layout-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.45);
-        backdrop-filter: blur(4px);
+        display: block;
+        background: rgba(3, 7, 18, .62);
+        backdrop-filter: blur(3px);
         z-index: 1050;
     }
+}
+
+@media (max-width: 600px) {
+    .dashboard-main { padding: 20px 15px; }
 }
