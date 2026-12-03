@@ -2,7 +2,7 @@ import axios from "axios";
 import { getToken } from "./tokenService";
 import type { CreateTicket, TicketFilterRequest, PagedTicketResponse, AssignTicketAgent, UpdateTicketStatus, UpdateTicketPriority, GetTicket } from "../types/ticket";
 
-const API_URL = `${process.env.REACT_APP_API_URL}/Ticket`;
+const API_URL = `${process.env.REACT_APP_API_URL}/Tickets`;
 
 const getHeaders = () => ({
     headers: {

@@ -2,7 +2,7 @@ import axios from "axios";
 import { getToken } from "./tokenService";
 import type { GetCategory, CreateCategory, UpdateCategory } from "../types/category";
 
-const API_URL = `${process.env.REACT_APP_API_URL}/Category`;
+const API_URL = `${process.env.REACT_APP_API_URL}/Categories`;
 
 const getHeaders = () => {
     return {
