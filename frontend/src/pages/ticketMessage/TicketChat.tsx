@@ -20,10 +20,12 @@ function TicketChat({ ticketId }: TicketChatProps) {
 
     const messagedEndRef = useRef<HTMLDivElement | null>(null);
 
+    const HUB_URL = `${(process.env.REACT_APP_API_URL || "").replace(/\/api\/?$/, "")}/ticketChat`;
+
     const startChat = useCallback(async (isCancelled: () => boolean) => {
         try {
             const connection = new HubConnectionBuilder()
-                .withUrl(`${process.env.REACT_APP_API_URL}/ticketChat`, {
+                .withUrl(HUB_URL, {
                     accessTokenFactory: () => getToken() || ""
                 })
                 .configureLogging(LogLevel.Error)
