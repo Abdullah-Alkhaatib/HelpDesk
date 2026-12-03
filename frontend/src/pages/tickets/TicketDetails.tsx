@@ -1,5 +1,5 @@
 import "./TicketDetails.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useParams } from "react-router-dom";
 import { getTicketById } from "../../services/ticketService";
 import type { GetTicket } from "../../types/ticket";
@@ -16,11 +16,7 @@ function TicketDetails() {
     const [loading, setLoading] = useState(true);
     const [showUpdateStatusModal, setShowUpdateStatusModal] = useState(false);
 
-    useEffect(() => {
-        fetchTicket();
-    }, [id]);
-
-    const fetchTicket = async () => {
+    const fetchTicket = useCallback(async () => {
         try {
             setLoading(true);
 
@@ -39,7 +35,11 @@ function TicketDetails() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [id]);
+
+    useEffect(() => {
+        fetchTicket();
+    }, [fetchTicket]);
 
     if (loading) {
         return <div className="ticket-details-message">Loading ticket...</div>;

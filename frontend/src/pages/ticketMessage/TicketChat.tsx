@@ -1,5 +1,5 @@
 import "./TicketChat.css";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { toast } from "react-toastify";
 import { getTicketMessages } from "../../services/ticketMessageService";
 import { getUserName, getToken, getRole } from "../../services/tokenService";
@@ -20,7 +20,7 @@ function TicketChat({ ticketId }: TicketChatProps) {
 
     const messagedEndRef = useRef<HTMLDivElement | null>(null);
 
-    const startChat = async (isCancelled: () => boolean) => {
+    const startChat = useCallback(async (isCancelled: () => boolean) => {
         try {
             const connection = new HubConnectionBuilder()
                 .withUrl(`${process.env.REACT_APP_API_URL}/ticketChat`, {
@@ -41,7 +41,6 @@ function TicketChat({ ticketId }: TicketChatProps) {
                 }
             });
 
-            // Listen for incoming messages
             connection.on("ReceiveMessage", (newMessage: TicketMessage) => {
                 setMessages(prev => {
                     if (prev.some(msg => msg.id === newMessage.id)) {
@@ -52,15 +51,14 @@ function TicketChat({ ticketId }: TicketChatProps) {
                 });
             });
 
-            // Start connection
             await connection.start();
 
-            // Join ticket chat room
             await connection.invoke("JoinTicket", ticketId);
 
-            // Load previous messages
             const data = await getTicketMessages(ticketId);
+
             if (isCancelled()) return;
+
             setMessages(prev => {
                 const allMessages = [...data, ...prev];
 
@@ -79,7 +77,7 @@ function TicketChat({ ticketId }: TicketChatProps) {
                 setLoading(false);
             }
         }
-    };
+    }, [ticketId]);
 
     useEffect(() => {
         let isCancelled = false;
@@ -99,7 +97,7 @@ function TicketChat({ ticketId }: TicketChatProps) {
                 connectionRef.current = null;
             }
         };
-    }, [ticketId]);
+    }, [startChat]);
 
     const handleSendMessage = async (e: React.FormEvent) => {
         e.preventDefault();

@@ -1,5 +1,5 @@
 import "./AgentTickets.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { getMyTickets } from "../../services/ticketService";
 import type { GetTicket } from "../../types/ticket";
 import { toast } from "react-toastify";
@@ -25,19 +25,8 @@ function AgentTickets() {
 
     const navigate = useNavigate();
 
-    useEffect(() => {
-        fetchCategories();
-    }, []);
-
-    useEffect(() => {
-        const delay = setTimeout(() => {
-            fetchTickets();
-        }, 100);
-
-        return () => clearTimeout(delay);
-    }, [currentPage, search, statusFilter, priorityFilter, categoryIdFilter]);
-
-    const fetchTickets = async () => {
+    // Fetch Tickets
+    const fetchTickets = useCallback(async () => {
         try {
             setLoading(true);
 
@@ -59,7 +48,21 @@ function AgentTickets() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [currentPage, pageSize, search, statusFilter, priorityFilter, categoryIdFilter]);
+
+    // Fetch Categories
+    useEffect(() => {
+        fetchCategories();
+    }, []);
+
+    // Fetch tickets when filters change
+    useEffect(() => {
+        const delay = setTimeout(() => {
+            fetchTickets();
+        }, 100);
+
+        return () => clearTimeout(delay);
+    }, [fetchTickets]);
 
     const fetchCategories = async () => {
         try {

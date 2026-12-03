@@ -1,5 +1,5 @@
 import "./AdminTickets.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { getAllTickets } from "../../services/ticketService";
 import type { GetTicket } from "../../types/ticket";
 import { toast } from "react-toastify";
@@ -29,30 +29,8 @@ function AdminTickets() {
 
     const navigate = useNavigate();
 
-    useEffect(() => {
-        const delay = setTimeout(() => {
-            fetchTickets();
-        }, 400);
-
-        return () => clearTimeout(delay);
-    }, [currentPage, search, statusFilter, priorityFilter, categoryIdFilter]);
-
-    useEffect(() => {
-        fetchCategories();
-    }, []);
-
-    const fetchCategories = async () => {
-        try {
-            const data = await getCategories();
-            setCategories(data);
-        }
-        catch (error) {
-            console.error("Failed to fetch categories:", error);
-            toast.error("Failed to load categories.");
-        }
-    };
-
-    const fetchTickets = async () => {
+    // Fetch Tickets
+    const fetchTickets = useCallback(async () => {
         try {
             setLoading(true);
 
@@ -74,6 +52,31 @@ function AdminTickets() {
         }
         finally {
             setLoading(false);
+        }
+    }, [currentPage, pageSize, search, statusFilter, priorityFilter, categoryIdFilter]);
+
+    // Fetch tickets when filters change
+    useEffect(() => {
+        const delay = setTimeout(() => {
+            fetchTickets();
+        }, 100);
+
+        return () => clearTimeout(delay);
+    }, [fetchTickets]);
+
+    // Fetch Categories
+    useEffect(() => {
+        fetchCategories();
+    }, []);
+
+    const fetchCategories = async () => {
+        try {
+            const data = await getCategories();
+            setCategories(data);
+        }
+        catch (error) {
+            console.error("Failed to fetch categories:", error);
+            toast.error("Failed to load categories.");
         }
     };
 
