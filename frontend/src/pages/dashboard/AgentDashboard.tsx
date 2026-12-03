@@ -4,7 +4,7 @@ import { getUserDashboardStats, getRecentTickets } from "../../services/dashboar
 import type { UserDashboardStats } from "../../types/dashboard";
 import type { GetTicket } from "../../types/ticket";
 import { toast } from "react-toastify";
-import { Ticket, FolderOpen, Clock3, CheckCircle2, LockKeyhole, RefreshCw, Headset } from "lucide-react";
+import { Ticket, FolderOpen, Clock3, CheckCircle2, LockKeyhole, RefreshCw } from "lucide-react";
 import RecentTickets from "../../components/dashboard/RecentTickets";
 
 function AgentDashboard() {
