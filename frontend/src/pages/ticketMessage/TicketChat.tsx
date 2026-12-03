@@ -23,7 +23,7 @@ function TicketChat({ ticketId }: TicketChatProps) {
     const startChat = async (isCancelled: () => boolean) => {
         try {
             const connection = new HubConnectionBuilder()
-                .withUrl("https://localhost:7130/ticketChat", {
+                .withUrl(`${process.env.REACT_APP_API_URL}/ticketChat`, {
                     accessTokenFactory: () => getToken() || ""
                 })
                 .configureLogging(LogLevel.Error)

@@ -1,6 +1,6 @@
 import type { AuthResponse, LoginDto, RegisterDto, RegisterResponse } from "../types/auth";
 
-const API_URL = "https://localhost:7130/api/Auth";
+const API_URL = `${process.env.REACT_APP_API_URL}/Auth`;
 
 export const register = async (data: RegisterDto): Promise<RegisterResponse> => {
     const response = await fetch(`${API_URL}/Register`, {

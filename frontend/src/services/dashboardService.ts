@@ -3,7 +3,7 @@ import { getToken } from "./tokenService";
 import type { DashboardStats, UserDashboardStats } from "../types/dashboard";
 import { GetTicket } from "../types/ticket";
 
-const API_URL = "https://localhost:7130/api/Dashboard";
+const API_URL = `${process.env.REACT_APP_API_URL}/Dashboard`;
 
 const getHeaders = () => ({
     headers: {

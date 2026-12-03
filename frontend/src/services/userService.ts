@@ -2,7 +2,7 @@ import axios from "axios";
 import { getToken } from "./tokenService";
 import type { GetUser, UpdateUser, UpdateUserStatus } from "../types/user";
 
-const API_URL = "https://localhost:7130/api/Users";
+const API_URL = `${process.env.REACT_APP_API_URL}/User`;
 
 const getHeaders = () => ({
     headers: {
