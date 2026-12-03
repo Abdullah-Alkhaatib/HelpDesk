@@ -79,7 +79,7 @@ function TicketChat({ ticketId }: TicketChatProps) {
                 setLoading(false);
             }
         }
-    }, [ticketId]);
+    }, [ticketId, HUB_URL]);
 
     useEffect(() => {
         let isCancelled = false;
