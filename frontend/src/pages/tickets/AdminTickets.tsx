@@ -44,7 +44,7 @@ function AdminTickets() {
             });
 
             setTickets(data.tickets);
-            setTotalPages(data.totalPages);
+            setTotalPages(Math.max(1, data.totalPages));
         }
         catch (error) {
             console.error("Failed to fetch tickets:", error);
@@ -257,11 +257,11 @@ function AdminTickets() {
                 </button>
 
                 <span>
-                    Page {currentPage} of {totalPages}
+                    Page {currentPage} of {Math.max(1, totalPages)}
                 </span>
 
                 <button
-                    disabled={currentPage === totalPages}
+                    disabled={currentPage >= totalPages || tickets.length === 0}
                     onClick={() => setCurrentPage(currentPage + 1)}
                 >
                     Next
