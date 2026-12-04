@@ -69,6 +69,8 @@ builder.Services.AddScoped<IValidator<SendTicketMessageDto>, SendTicketMessageVa
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IValidator<UpdateUserDto>, UpdateUserValidator>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+builder.Services.AddScoped<IRefreshTokenService, RefreshTokenService>();
 
 // JWT Authentication
 builder.Services.AddAuthentication(options =>

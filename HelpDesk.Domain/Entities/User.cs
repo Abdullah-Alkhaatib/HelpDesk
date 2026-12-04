@@ -24,5 +24,7 @@ namespace HelpDesk.Domain.Entities
         public ICollection<Ticket> AssignedTickets { get; set; } = new List<Ticket>();
 
         public ICollection<TicketMessage> SentMessages { get; set; } = new List<TicketMessage>();
+
+        public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
     }
 }

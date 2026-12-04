@@ -19,6 +19,7 @@ namespace HelpDesk.Infrastructure.Persistence
             modelBuilder.ApplyConfiguration(new TicketConfiguration());
             modelBuilder.ApplyConfiguration(new CategoryConfiguration());
             modelBuilder.ApplyConfiguration(new TicketMessageConfiguration());
+            modelBuilder.ApplyConfiguration(new RefreshTokenConfiguration());
         }
 
         public DbSet<User> Users { get; set; }
@@ -28,5 +29,7 @@ namespace HelpDesk.Infrastructure.Persistence
         public DbSet<Category> Categories { get; set; }
 
         public DbSet<TicketMessage> TicketMessages { get; set; }
+
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
     }
 }

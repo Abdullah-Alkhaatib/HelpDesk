@@ -22,6 +22,7 @@ export const register = async (data: RegisterDto): Promise<RegisterResponse> => 
 export const login = async (data: LoginDto): Promise<AuthResponse> => {
     const response = await fetch(`${API_URL}/login`, {
         method: "POST",
+        credentials: "include",
         headers: {
             "Content-Type": "application/json"
         },
@@ -35,3 +36,16 @@ export const login = async (data: LoginDto): Promise<AuthResponse> => {
 
     return response.json();
 }
+
+export const refreshToken = async (): Promise<AuthResponse> => {
+    const response = await fetch(`${API_URL}/refresh`, {
+        method: "POST",
+        credentials: "include"
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to refresh token");
+    }
+
+    return response.json();
+};

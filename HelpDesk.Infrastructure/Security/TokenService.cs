@@ -40,8 +40,8 @@ namespace HelpDesk.Infrastructure.Security
                 issuer: _configuration["Jwt:Issuer"],
                 audience: _configuration["Jwt:Audience"],
                 claims: claims,
-                expires: DateTime.UtcNow.AddDays(
-                    double.Parse(_configuration["Jwt:ExpiryInDays"]!)
+                expires: DateTime.UtcNow.AddMinutes(
+                    double.Parse(_configuration["Jwt:ExpiryInMinutes"]!)
                 ),
                 signingCredentials: credentials
             );

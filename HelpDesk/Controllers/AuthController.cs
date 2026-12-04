@@ -45,9 +45,18 @@ namespace HelpDesk.API.Controllers
                 return BadRequest(validationResult.Errors);
             }
 
-            var authResponse = await _authService.Login(loginDto);
+            var loginResult = await _authService.Login(loginDto);
 
-            return Ok(authResponse);
+            Response.Cookies.Append("refreshToken", loginResult.RefreshToken, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.None,
+                Expires = loginResult.RefreshTokenExpiresAt,
+                Path = "/api/Auth"
+            });
+
+            return Ok(loginResult.AuthResponse);
         }
 
         [HttpGet("profile")]
@@ -61,6 +70,30 @@ namespace HelpDesk.API.Controllers
                 Email = User.FindFirst(ClaimTypes.Email)?.Value,
                 Role = User.FindFirst(ClaimTypes.Role)?.Value
             });
+        }
+
+        [HttpPost("refresh")]
+        public async Task<IActionResult> RefreshToken()
+        {
+            var refreshToken = Request.Cookies["refreshToken"];
+
+            if (string.IsNullOrEmpty(refreshToken))
+            {
+                return Unauthorized(new { Message = "Refresh token is missing." });
+            }
+
+            var loginResult = await _authService.RefreshToken(refreshToken);
+
+            Response.Cookies.Append("refreshToken", loginResult.RefreshToken, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.None,
+                Expires = loginResult.RefreshTokenExpiresAt,
+                Path = "/api/Auth"
+            });
+
+            return Ok(loginResult.AuthResponse);
         }
     }
 }

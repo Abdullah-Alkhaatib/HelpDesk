@@ -6,6 +6,8 @@ namespace HelpDesk.Application.Interfaces.Auth
     {
         Task Register(RegisterDto registerDto);
 
-        Task<AuthResponseDto> Login(LoginDto loginDto);
+        Task<LoginResultDto> Login(LoginDto loginDto);
+
+        Task<LoginResultDto> RefreshToken(string refreshToken);
     }
 }
