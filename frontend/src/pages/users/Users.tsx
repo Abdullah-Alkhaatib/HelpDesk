@@ -52,31 +52,31 @@ function Users() {
                     <table className="users-table">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>Full Name</th>
-                                <th>Email</th>
-                                <th>Role</th>
-                                <th>Status</th>
-                                <th>Created At</th>
-                                <th>Actions</th>
+                                <th scope="col">ID</th>
+                                <th scope="col">Full Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Role</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Created At</th>
+                                <th scope="col">Actions</th>
                             </tr>
                         </thead>
 
                         <tbody>
                             {users.map(user => (
                                 <tr key={user.id}>
-                                    <td>{user.id}</td>
-                                    <td>{user.fullName}</td>
-                                    <td>{user.email}</td>
-                                    <td>{user.role}</td>
+                                    <td data-label="ID">{user.id}</td>
+                                    <td data-label="Full Name">{user.fullName}</td>
+                                    <td data-label="Email">{user.email}</td>
+                                    <td data-label="Role">{user.role}</td>
 
-                                    <td>
+                                    <td data-label="Status">
                                         <span className={user.isActive ? "user-active" : "user-inactive"}>
                                             {user.isActive ? "Active" : "Inactive"}
                                         </span>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Created At">
                                         {new Date(user.createdAt).toLocaleDateString("en-GB", {
                                             day: "numeric",
                                             month: "short",
@@ -84,7 +84,7 @@ function Users() {
                                         })}
                                     </td>
 
-                                    <td>
+                                    <td data-label="Actions">
                                         {user.role !== "Admin" ? (
                                             <>
                                                 <button
