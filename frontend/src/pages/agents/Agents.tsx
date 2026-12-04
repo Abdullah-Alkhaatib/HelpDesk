@@ -10,6 +10,7 @@ function Agents() {
 
     const [agents, setAgents] = useState<GetUser[]>([]);
     const [loading, setLoading] = useState(true);
+    const [search, setSearch] = useState("");
     const [selectedAgent, setSelectedAgent] = useState<GetUser | null>(null); // State to hold the agent being edited
     const [selectedStatusAgent, setSelectedStatusAgent] = useState<GetUser | null>(null); // State to hold the agent being activated/deactivated
 
@@ -33,6 +34,12 @@ function Agents() {
         }
     };
 
+    const query = search.trim().toLowerCase();
+    const filteredAgents = agents.filter(agent =>
+        agent.fullName.toLowerCase().includes(query) ||
+        agent.email.toLowerCase().includes(query)
+    );
+
     return (
         <div className="agents-content">
 
@@ -43,10 +50,25 @@ function Agents() {
                 </div>
             </div>
 
+            {!loading && agents.length > 0 && (
+                <label className="agents-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input
+                        type="search"
+                        aria-label="Search agents by name or email"
+                        placeholder="Search by name or email..."
+                        value={search}
+                        onChange={(event) => setSearch(event.target.value)}
+                    />
+                </label>
+            )}
+
             {loading ? (
                 <p>Loading agents...</p>
             ) : agents.length === 0 ? (
                 <p>No agents found.</p>
+            ) : filteredAgents.length === 0 ? (
+                <p className="agents-empty">No agents match your search.</p>
             ) : (
                 <div className="agents-table-container">
                     <table className="agents-table">
@@ -62,7 +84,7 @@ function Agents() {
                         </thead>
 
                         <tbody>
-                            {agents.map(agent => (
+                            {filteredAgents.map(agent => (
                                 <tr key={agent.id}>
                                     <td>{agent.id}</td>
                                     <td>{agent.fullName}</td>

@@ -10,6 +10,7 @@ function Users() {
 
     const [users, setUsers] = useState<GetUser[]>([]);
     const [loading, setLoading] = useState(true);
+    const [search, setSearch] = useState("");
     const [selectedUser, setSelectedUser] = useState<GetUser | null>(null); // State to hold the user being edited
     const [selectedStatusUser, setSelectedStatusUser] = useState<GetUser | null>(null); // State to hold the user being activated/deactivated
 
@@ -33,6 +34,12 @@ function Users() {
         }
     };
 
+    const filteredUsers = users.filter(user => {
+        const query = search.trim().toLowerCase();
+        return user.fullName.toLowerCase().includes(query) ||
+            user.email.toLowerCase().includes(query);
+    });
+
     return (
         <div className="users-content">
 
@@ -43,10 +50,25 @@ function Users() {
                 </div>
             </div>
 
+            {!loading && users.length > 0 && (
+                <label className="users-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input
+                        type="search"
+                        aria-label="Search users by name or email"
+                        placeholder="Search by name or email..."
+                        value={search}
+                        onChange={(event) => setSearch(event.target.value)}
+                    />
+                </label>
+            )}
+
             {loading ? (
                 <p>Loading users...</p>
             ) : users.length === 0 ? (
                 <p>No users found.</p>
+            ) : filteredUsers.length === 0 ? (
+                <p className="users-empty">No users match your search.</p>
             ) : (
                 <div className="users-table-container">
                     <table className="users-table">
@@ -63,7 +85,7 @@ function Users() {
                         </thead>
 
                         <tbody>
-                            {users.map(user => (
+                            {filteredUsers.map(user => (
                                 <tr key={user.id}>
                                     <td data-label="ID">{user.id}</td>
                                     <td data-label="Full Name">{user.fullName}</td>
