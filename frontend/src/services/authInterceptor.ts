@@ -1,6 +1,6 @@
 
 import axios, { type InternalAxiosRequestConfig } from "axios";
-import { getToken, setToken, removeToken } from "./tokenService";
+import { setToken, removeToken } from "./tokenService";
 import { refreshToken } from "./authService";
 
 type RetryConfig = InternalAxiosRequestConfig & {
